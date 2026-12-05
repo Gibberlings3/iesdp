@@ -20,7 +20,13 @@ title: "MENU Lua interface: menu stack and geometry"
       <a name="menulua_fn_Infinity_PushMenu"></a>
       <b><code>Infinity_PushMenu(name: string, panel: number, state: number)</code></b><br />
       <br />
-      Pushes the menu onto the menu stack. It also reads the menu's <code>modal</code> value to adjust the mouse cursor, and saves the world view position. &dagger;<br />
+      Looks up the menu by <i>name</i>, <i>panel</i> and <i>state</i>. If there is no such menu, nothing happens. Otherwise the function does the following, in this order:
+      <ol>
+        <li>If the menu's <code>modal</code> value evaluates to a non-zero number, it sets the mouse cursor with <code>CInfCursor::SetCursor</code> and shows it (<code>SDL_ShowCursor</code>). 2.7.3.0 also sets a flag in the engine's video object.</li>
+        <li>In every item of the menu whose <code>scrollbar</code> does not have <code>skipReset</code> set, it sets the scroll bar's <code>top</code> to 0.</li>
+        <li>It pushes the menu onto the menu stack.</li>
+        <li>If the world screen is the active engine, it reads the view position of the current area (<code>CInfinity::GetViewPosition</code>) and sets the same position again (<code>CInfinity::SetViewPosition</code>).</li>
+      </ol><br />
       <br />
       <i>Parameters</i>
       <table border="1" width="98%">
@@ -85,7 +91,7 @@ title: "MENU Lua interface: menu stack and geometry"
       <a name="menulua_fn_Infinity_TransitionMenu"></a>
       <b><code>Infinity_TransitionMenu(name: string, panel: number, state: number)</code></b><br />
       <br />
-      When a menu is open, records a transition from the top menu to the named menu. When the stack is empty, pushes the named menu. &dagger;<br />
+      Looks up the named menu and the top menu. If the named menu exists and a menu is open, the function stores the top menu, the named menu and a flag in engine variables; the code that carries out the transition was not traced. &dagger; If the named menu exists and the stack is empty, the named menu is pushed (<code>uiPush</code> with its name). If the named menu does not exist, the top menu, if there is one, is popped (<code>uiPop</code> with its name).<br />
       <br />
       <i>Parameters</i>
       <table border="1" width="98%">

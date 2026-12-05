@@ -10,7 +10,7 @@ title: "Engine Lua globals: character record tables"
 
     <div class="fileHeader">General Description</div>
     <div class="indent1">
-      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Tables that carry the data of the party members for the record, inventory and spellbook screens. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. Descriptions marked &dagger; are inferred from the names of the engine functions that write or read the value; the code that uses them was not traced in detail.
+      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Tables that carry the data of the party members for the record, inventory and spellbook screens. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. The function that sets each table is named under its description. Where the text says that every listed field was found as a <code>lua_setfield</code> key, the keys were compared with the <code>lua_setfield</code> calls of the setting functions in all six builds; for the other tables the field lists were not compared with the engine, and what the screens do with the tables was not traced.
     </div>
     <br />
 
@@ -345,7 +345,7 @@ characters
       offhand: number or nil
     weaponName: string
 </pre>
-      <a name="luag_t_tempStats"><b>tempStats</b></a> &ndash; Character stats with and without a candidate item equipped, used for item comparison. &dagger;<br />
+      <a name="luag_t_tempStats"><b>tempStats</b></a> &ndash; Array of tables; the fields of an element are listed below.<br />
       Filled by: <code>CGameSprite::GetRatingWithItem</code>.<br />
 <pre>
 tempStats
@@ -359,19 +359,19 @@ tempStats
     tempItem: string
     THAC0: number
 </pre>
-      <a name="luag_t_scriptList"><b>scriptList</b></a> &ndash; AI script names listed on the record screen. &dagger;<br />
+      <a name="luag_t_scriptList"><b>scriptList</b></a> &ndash; Array of strings.<br />
       Assigned by: <code>CScreenCharacter::RefreshScripts</code>.<br />
 <pre>
 scriptList
   [n]: string
 </pre>
-      <a name="luag_t_list_GUIREC_20_5"><b>list_GUIREC_20_5</b></a> &ndash; Sound set names listed on the record screen. &dagger;<br />
+      <a name="luag_t_list_GUIREC_20_5"><b>list_GUIREC_20_5</b></a> &ndash; Array of strings.<br />
       Assigned by: <code>CScreenCharacter::OnSoundsButtonClick</code>.<br />
 <pre>
 list_GUIREC_20_5
   [n]: string
 </pre>
-      <a name="luag_t_contingencyConditions"><b>contingencyConditions</b></a> &ndash; Conditions offered when creating a contingency. &dagger;<br />
+      <a name="luag_t_contingencyConditions"><b>contingencyConditions</b></a> &ndash; Array of tables; the fields of an element are listed below. Every field listed was found as a <code>lua_setfield</code> key in the functions that set the global.<br />
       Assigned by: <code>CScreenWizSpell::UpdateMainPanel</code>.<br />
 <pre>
 contingencyConditions
@@ -379,7 +379,7 @@ contingencyConditions
     desc: number
     strref: number
 </pre>
-      <a name="luag_t_contingencyTargets"><b>contingencyTargets</b></a> &ndash; Targets offered when creating a contingency. &dagger;<br />
+      <a name="luag_t_contingencyTargets"><b>contingencyTargets</b></a> &ndash; Array of tables; the fields of an element are listed below. Every field listed was found as a <code>lua_setfield</code> key in the functions that set the global.<br />
       Assigned by: <code>CScreenWizSpell::UpdateMainPanel</code>.<br />
 <pre>
 contingencyTargets
@@ -387,7 +387,7 @@ contingencyTargets
     desc: number
     strref: number
 </pre>
-      <a name="luag_t_sequencerSpells"><b>sequencerSpells</b></a> &ndash; Spells chosen for the sequencer or contingency being built; set to nil when done. &dagger;<br />
+      <a name="luag_t_sequencerSpells"><b>sequencerSpells</b></a> &ndash; Array of tables; the fields of an element are listed below.<br />
       Assigned by: <code>CScreenWizSpell::DoneSequencingSpells</code>, <code>CScreenWizSpell::OnContingency</code>.<br />
 <pre>
 sequencerSpells

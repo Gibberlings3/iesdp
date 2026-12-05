@@ -10,7 +10,7 @@ title: "Engine Lua globals: character creation tables"
 
     <div class="fileHeader">General Description</div>
     <div class="indent1">
-      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Tables that carry the state of the character creation and party creation screens. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. Descriptions marked &dagger; are inferred from the names of the engine functions that write or read the value; the code that uses them was not traced in detail.
+      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Tables that carry the state of the character creation and party creation screens. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. The function that sets each table is named under its description. Where the text says that every listed field was found as a <code>lua_setfield</code> key, the keys were compared with the <code>lua_setfield</code> calls of the setting functions in all six builds; for the other tables the field lists were not compared with the engine, and what the screens do with the tables was not traced.
     </div>
     <br />
 
@@ -18,7 +18,7 @@ title: "Engine Lua globals: character creation tables"
     <div class="indent1">
       These tables are created or filled by engine code. Each structure lists the keys the engine writes and the Lua type it stores. <code>[n]</code> stands for a numeric index (lists start at 1), <code>[string]</code> for a key the engine builds at run time (for example an equipment slot name). A table written by &ldquo;assigned by&rdquo; functions is replaced as a whole; the others are created by the game's Lua and only filled by the engine. Fields called <code>strRef</code>, <code>name</code>, <code>desc</code>, <code>description</code> and <code>helpStrRef</code> that hold numbers are string references into dialog.tlk.<br />
       <br />
-      <a name="luag_t_chargen"><b>chargen</b></a> &ndash; State of the character creation screen: the option lists of each creation step and the current selection details. &dagger;<br />
+      <a name="luag_t_chargen"><b>chargen</b></a> &ndash; Table; the fields are listed below.<br />
       Filled by: <code>CScreenCreateChar::OnAbilityPlusMinusButtonClick</code>, <code>CScreenCreateChar::OnDoneButtonClick</code>, <code>CScreenCreateChar::OnMenuButtonClick</code>, <code>CScreenCreateChar::OnPrerollCharacterPick</code>, <code>CScreenCreateChar::ResetGenderPanel</code>, <code>CScreenCreateChar::ResetMemorizeMagePanel</code>, <code>CScreenCreateChar::ResetMemorizePriestPanel</code>, <code>CScreenCreateChar::UpdateAbilitiesPanel</code>, <code>CScreenCreateChar::UpdateChooseMagePanel</code>, <code>CScreenCreateChar::UpdateClassPanel</code>, <code>CScreenCreateChar::UpdateHatedRacePanel</code>, <code>CScreenCreateChar::UpdateHighLevelAbilitiesPanel</code>, <code>CScreenCreateChar::UpdateMainPanel</code>, <code>CScreenCreateChar::UpdateMemorizeMagePanel</code>, <code>CScreenCreateChar::UpdateMemorizePriestPanel</code>, <code>CScreenCreateChar::UpdateProficienciesPanel</code>.<br />
 <pre>
 chargen
@@ -98,7 +98,7 @@ chargen
   title: string
   totalRoll: number
 </pre>
-      <a name="luag_t_character_select"><b>character_select</b></a> &ndash; Pre-rolled characters offered by character creation. &dagger;<br />
+      <a name="luag_t_character_select"><b>character_select</b></a> &ndash; Array of tables; the fields of an element are listed below. Every field listed was found as a <code>lua_setfield</code> key in the functions that set the global.<br />
       Assigned by: <code>CScreenCreateChar::ResetPrerollPanel</code>.<br />
 <pre>
 character_select
@@ -108,7 +108,7 @@ character_select
     name: string
     portrait: string
 </pre>
-      <a name="luag_t_prerollCharacters"><b>prerollCharacters</b></a> &ndash; Importable characters (character creation). &dagger;<br />
+      <a name="luag_t_prerollCharacters"><b>prerollCharacters</b></a> &ndash; Array of tables; the fields of an element are listed below. Every field listed was found as a <code>lua_setfield</code> key in the functions that set the global.<br />
       Assigned by: <code>CScreenCreateChar::GetImportableCharacters</code>.<br />
 <pre>
 prerollCharacters
@@ -118,19 +118,19 @@ prerollCharacters
     image: string
     name: string
 </pre>
-      <a name="luag_t_mageSpells"><b>mageSpells</b></a> &ndash; Mage spells per level offered by character creation. &dagger;<br />
+      <a name="luag_t_mageSpells"><b>mageSpells</b></a> &ndash; Array of tables; the fields of an element are listed below.<br />
       Assigned by: <code>CScreenCreateChar::ResetSpellTables</code>.<br />
 <pre>
 mageSpells
   [n]: table
 </pre>
-      <a name="luag_t_priestSpells"><b>priestSpells</b></a> &ndash; Priest spells per level offered by character creation. &dagger;<br />
+      <a name="luag_t_priestSpells"><b>priestSpells</b></a> &ndash; Array of tables; the fields of an element are listed below.<br />
       Assigned by: <code>CScreenCreateChar::ResetSpellTables</code>.<br />
 <pre>
 priestSpells
   [n]: table
 </pre>
-      <a name="luag_t_spellBook"><b>spellBook</b></a> &ndash; Spell selection state of character creation (learn spells). &dagger;<br />
+      <a name="luag_t_spellBook"><b>spellBook</b></a> &ndash; Table; the fields are listed below. Every field listed was found as a <code>lua_setfield</code> key in the functions that set the global.<br />
       Assigned by: <code>CScreenCreateChar::UpdateChooseMagePanel</code>.<br />
 <pre>
 spellBook

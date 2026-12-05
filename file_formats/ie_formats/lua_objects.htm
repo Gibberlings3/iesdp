@@ -1,0 +1,186 @@
+---
+title: "Engine Lua globals: objects and constants"
+---
+    <div class="title_main">Engine Lua globals: objects and constants</div>
+
+    <br />
+    <div class="fileHeader">Applies to:</div>
+    <div class="indent1">BGEE, BG2EE, IWDEE (patch 2.0 and later)</div>
+    <br />
+
+    <div class="fileHeader">General Description</div>
+    <div class="indent1">
+      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Objects and constants that the engine creates at start-up.
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="luag_Objects">Engine objects</a></div>
+    <div class="indent1">
+      These globals are created by the Lua chunk embedded in the tolua++ bindings, which runs once at start-up:<br />
+      <br />
+<pre>
+e = g_pBaldurChitin
+startEngine = e:GetEngineStart()
+createCharScreen = e:GetEngineCreateChar()
+characterScreen = e:GetEngineCharacter()
+connectionScreen = e:GetEngineConnection()
+mageScreen = e:GetEngineWizSpell()
+priestScreen = e:GetEnginePriestSpell()
+worldScreen = e:GetEngineWorld()
+mapScreen = e:GetEngineMap()
+worldMapScreen = e:GetEngineWorldMap()
+journalScreen = e:GetEngineJournal()
+inventoryScreen = e:GetEngineInventory()
+optionsScreen = e:GetEngineOptions()
+multiplayerScreen = e:GetEngineMultiPlayer()
+chapterScreen = e:GetEngineChapter()
+loadScreen = e:GetEngineLoad()
+saveScreen = e:GetEngineSave()
+storeScreen = e:GetEngineStore()
+moviesScreen = e:GetEngineMovies()
+createPartyScreen = e:GetEngineCreateParty()
+dlcScreen = e:GetEngineDLC()
+projector = e:GetEngineProjector()
+mixer = e:GetSoundMixer()
+game = e:GetObjectGame()
+buttonArray = game:GetButtonArray()
+timer = game:GetWorldTimer()
+gameOptions = game:GetOptions() 
+</pre>
+      Each object is a userdata of a bound C++ class; its methods are called with <code>:</code> (for example <code>timer:GetCurrentHour()</code>). <code>C</code> is created separately by <code>CLUAConsole::LuaInit</code>. The binding also defines the global variable <code>g_pBaldurChitin</code> (the engine application, readable and writable) and a few <a href="#luag_Constants">constants</a>.<br />
+      <br />
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="20%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Global</th>
+            <th>Class</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>e</code></td><td><a href="#luag_class_CBaldurChitin">CBaldurChitin</a></td><td>The engine application object (same value as the bound global variable g_pBaldurChitin).</td></tr>
+          <tr><td><code>startEngine</code></td><td><a href="#luag_class_CScreenStart">CScreenStart</a></td><td>Start screen. &dagger;</td></tr>
+          <tr><td><code>createCharScreen</code></td><td><a href="#luag_class_CScreenCreateChar">CScreenCreateChar</a></td><td>Character creation screen. &dagger;</td></tr>
+          <tr><td><code>characterScreen</code></td><td><a href="#luag_class_CScreenCharacter">CScreenCharacter</a></td><td>Character record screen. &dagger;</td></tr>
+          <tr><td><code>connectionScreen</code></td><td><a href="#luag_class_CScreenConnection">CScreenConnection</a></td><td>Multiplayer connection screen. &dagger;</td></tr>
+          <tr><td><code>mageScreen</code></td><td><a href="#luag_class_CScreenWizSpell">CScreenWizSpell</a></td><td>Mage spellbook screen. &dagger;</td></tr>
+          <tr><td><code>priestScreen</code></td><td><a href="#luag_class_CScreenPriestSpell">CScreenPriestSpell</a></td><td>Priest spellbook screen. &dagger;</td></tr>
+          <tr><td><code>worldScreen</code></td><td><a href="#luag_class_CScreenWorld">CScreenWorld</a></td><td>Main game (world) screen. &dagger;</td></tr>
+          <tr><td><code>mapScreen</code></td><td><a href="#luag_class_CScreenMap">CScreenMap</a></td><td>Area map screen. &dagger;</td></tr>
+          <tr><td><code>worldMapScreen</code></td><td><a href="#luag_class_CScreenWorldMap">CScreenWorldMap</a></td><td>World map screen. &dagger;</td></tr>
+          <tr><td><code>journalScreen</code></td><td><a href="#luag_class_CScreenJournal">CScreenJournal</a></td><td>Journal screen. &dagger;</td></tr>
+          <tr><td><code>inventoryScreen</code></td><td><a href="#luag_class_CScreenInventory">CScreenInventory</a></td><td>Inventory screen. &dagger;</td></tr>
+          <tr><td><code>optionsScreen</code></td><td><a href="#luag_class_CScreenOptions">CScreenOptions</a></td><td>Options screen. &dagger;</td></tr>
+          <tr><td><code>multiplayerScreen</code></td><td><a href="#luag_class_CScreenMultiPlayer">CScreenMultiPlayer</a></td><td>Multiplayer party screen. &dagger;</td></tr>
+          <tr><td><code>chapterScreen</code></td><td><a href="#luag_class_CScreenChapter">CScreenChapter</a></td><td>Chapter and text screens (chapter text, dreams, epilogues). &dagger;</td></tr>
+          <tr><td><code>loadScreen</code></td><td><a href="#luag_class_CScreenLoad">CScreenLoad</a></td><td>Load game screen. &dagger;</td></tr>
+          <tr><td><code>saveScreen</code></td><td><a href="#luag_class_CScreenSave">CScreenSave</a></td><td>Save game screen. &dagger;</td></tr>
+          <tr><td><code>storeScreen</code></td><td><a href="#luag_class_CScreenStore">CScreenStore</a></td><td>Store screen. &dagger;</td></tr>
+          <tr><td><code>moviesScreen</code></td><td><a href="#luag_class_CScreenMovies">CScreenMovies</a></td><td>Movies screen. &dagger;</td></tr>
+          <tr><td><code>createPartyScreen</code></td><td><a href="#luag_class_CScreenCreateParty">CScreenCreateParty</a></td><td>Party creation / import screen. &dagger;</td></tr>
+          <tr><td><code>dlcScreen</code></td><td><a href="#luag_class_CScreenDLC">CScreenDLC</a></td><td>DLC screen. &dagger;</td></tr>
+          <tr><td><code>projector</code></td><td><a href="#luag_class_CBaldurProjector">CBaldurProjector</a></td><td>Movie player (projector) engine. &dagger;</td></tr>
+          <tr><td><code>mixer</code></td><td><a href="#luag_class_CSoundMixer">CSoundMixer</a></td><td>Sound mixer. &dagger;</td></tr>
+          <tr><td><code>game</code></td><td><a href="#luag_class_CInfGame">CInfGame</a></td><td>The game object (party, areas, options, timers). &dagger;</td></tr>
+          <tr><td><code>buttonArray</code></td><td><a href="#luag_class_CInfButtonArray">CInfButtonArray</a></td><td>The action bar of the main screen. &dagger;</td></tr>
+          <tr><td><code>timer</code></td><td><a href="#luag_class_CTimerWorld">CTimerWorld</a></td><td>The world timer (game time). &dagger;</td></tr>
+          <tr><td><code>gameOptions</code></td><td><a href="#luag_class_CGameOptions">CGameOptions</a></td><td>The current game options; its fields are the option values. &dagger;</td></tr>
+          <tr><td><code>C</code></td><td><a href="#luag_class_CLUAConsole">CLUAConsole</a></td><td>Lua console object, created by the engine with CLUAConsole:new() when the console is initialised.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <b>Bound classes.</b> Methods, fields and base classes as registered by <code>luaopen_BaldurLUA</code>. Fields marked * are read-only.<br />
+      <br />
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Members</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a name="luag_class_CLUAConsole">CLUAConsole</a></td><td>Methods: <code>AddGold</code>, <code>AddSpell</code>, <code>AdvanceRealTime</code>, <code>CreateCreature</code>, <code>CreateEngine</code>, <code>CreateItem</code>, <code>CreateVEFVidCell</code>, <code>DisplayAllBAMFiles</code>, <code>DisplayText</code>, <code>EnableCheatKeys</code>, <code>Eval</code>, <code>Exec</code>, <code>ExploreArea</code>, <code>GetGlobal</code>, <code>LogMessages</code>, <code>LogSet</code>, <code>MoveToArea</code>, <code>new</code>, <code>PickDialog</code>, <code>PlayMovie</code>, <code>PlaySound</code>, <code>ResetAchievements</code>, <code>SetCurrentXP</code>, <code>SetGlobal</code>, <code>SetWaterAlpha</code>, <code>SetWeather</code>, <code>StartStore</code>, <code>StrrefOff</code>, <code>StrrefOn</code>, <code>TestAllDialog</code>, <code>WorkshopUpload</code>, <code>WriteScript</code></td></tr>
+          <tr><td><a name="luag_class_CLUACheats">CLUACheats</a></td><td>Methods: <code>CowKill</code>, <code>CriticalItems</code>, <code>DrizztAttacks</code>, <code>DrizztDefends</code>, <code>ExploreArea</code>, <code>FirstAid</code>, <code>Hans</code>, <code>Midas</code>, <code>new</code>, <code>TheGreatGonzo</code></td></tr>
+          <tr><td><a name="luag_class_CTimerWorld">CTimerWorld</a></td><td>Methods: <code>AdvanceCurrentTime</code>, <code>GetCurrentHour</code>, <code>GetCurrentTime</code><br />Fields: <code>TIME_DAWN</code>*, <code>TIME_DAY</code>*, <code>TIME_DUSK</code>*, <code>TIME_NIGHT</code>*, <code>TIMESCALE_HOUR_PER_DAY</code>* (constants, see <a href="#luag_Constants">Constants</a>)</td></tr>
+          <tr><td><a name="luag_class_CInfButtonArray">CInfButtonArray</a></td><td>Methods: <code>GetButtonBam</code>, <code>GetButtonEnabled</code>, <code>GetButtonSequence</code>, <code>GetButtonType</code>, <code>OnLButtonPressed</code>, <code>OnRButtonPressed</code></td></tr>
+          <tr><td><a name="luag_class_CInfGame">CInfGame</a></td><td>Methods: <code>CenterOnGroupLeader</code>, <code>GetButtonArray</code>, <code>GetCharacterOverflowCount</code>, <code>GetJournalOpenable</code>, <code>GetMissionPackInfo</code>, <code>GetMissionPackInfo25</code>, <code>GetMissionPackInfoTBP</code>, <code>GetOptions</code>, <code>GetPaletteSize</code>, <code>GetPartyAI</code>, <code>GetPartyGold</code>, <code>GetWorldTimer</code>, <code>IsClient</code>, <code>RestParty</code>, <code>SelectAll</code>, <code>SetCampaign</code>, <code>ToggleAI</code></td></tr>
+          <tr><td><a name="luag_class_CChitin">CChitin</a></td><td>Methods: <code>HasDirectX</code>, <code>IsHosting</code>, <code>IsMultiplayer</code></td></tr>
+          <tr><td><a name="luag_class_CBaldurChitin">CBaldurChitin</a></td><td>Base class: <a href="#luag_class_CChitin">CChitin</a><br />Methods: <code>CheckGUISong</code>, <code>FullScreen</code>, <code>GetActiveEngine</code>, <code>GetEngineChapter</code>, <code>GetEngineCharacter</code>, <code>GetEngineConnection</code>, <code>GetEngineCreateChar</code>, <code>GetEngineCreateParty</code>, <code>GetEngineDLC</code>, <code>GetEngineInventory</code>, <code>GetEngineJournal</code>, <code>GetEngineLoad</code>, <code>GetEngineMap</code>, <code>GetEngineMovies</code>, <code>GetEngineMultiPlayer</code>, <code>GetEngineOptions</code>, <code>GetEnginePriestSpell</code>, <code>GetEngineProjector</code>, <code>GetEngineSave</code>, <code>GetEngineStart</code>, <code>GetEngineStore</code>, <code>GetEngineWizSpell</code>, <code>GetEngineWorld</code>, <code>GetEngineWorldMap</code>, <code>GetObjectGame</code>, <code>GetSoundMixer</code>, <code>GetVersionString</code>, <code>IsAndroid</code>, <code>IsIOS</code>, <code>IsTouchUI</code>, <code>SelectEngine</code>, <code>SetDisableBrightest</code></td></tr>
+          <tr><td><a name="luag_class_CWarp">CWarp</a></td><td>&ndash;</td></tr>
+          <tr><td><a name="luag_class_CBaldurEngine">CBaldurEngine</a></td><td>Base class: <a href="#luag_class_CWarp">CWarp</a><br />Methods: <code>OnLeftPanelButtonClick</code>, <code>OnRestButtonClick</code></td></tr>
+          <tr><td><a name="luag_class_CGameOptions">CGameOptions</a></td><td>Fields: <code>m_bAlwaysDither</code>, <code>m_bAutoPauseCenter</code>, <code>m_bCheatsEnabled</code>, <code>m_bConfirmDialog</code>, <code>m_bCriticalHitScreenShake</code>, <code>m_bDebugMode</code>, <code>m_bDisableCastingGlows</code>, <code>m_bDisableDisplayText</code>, <code>m_bDisableVEFVidCells</code>, <code>m_bDisplayExtraCombatInfo</code>, <code>m_bDuplicateFloatingText</code>, <code>m_bEnvironmentalAudio</code>, <code>m_bForceDialogPause</code>, <code>m_bHotkeysOnToolTips</code>, <code>m_bHPOverHead</code>, <code>m_bInfravision</code>, <code>m_bLowMemSounds1</code>, <code>m_bLowMemSounds2</code>, <code>m_bRenderFrameTimes</code>, <code>m_bRestHealParty</code>, <code>m_bStupidQuickItemStuff</code>, <code>m_bTerrainHugging</code>, <code>m_bUse3dAnimations</code>, <code>m_bVeryLowPerformance</code>, <code>m_bWeatherEnabled</code>, <code>m_displayVerbalText</code>, <code>m_gore</code>, <code>m_graphicsForceMirroringOff</code>, <code>m_graphicsTranslucentEffects</code>, <code>m_graphicsTranslucentShadows</code>, <code>m_guiFeedBackLevel</code>, <code>m_nAreaEffectsDensity</code>, <code>m_nAreaEffectsRefreshProb</code>, <code>m_nAttackSounds</code>, <code>m_nAutoPauseState</code>, <code>m_nBoredTime</code>, <code>m_nCommandSoundsFrequency</code>, <code>m_nDifficultyMultiplier</code>, <code>m_nEffectTextLevel</code>, <code>m_nKeyBoardScrollAmount</code>, <code>m_nMPDifficultyMultiplier</code>, <code>m_nTutorialState</code>, <code>m_scrollSpeed</code>, <code>m_soundDialogVolume</code>, <code>m_soundFootStepsOn</code>, <code>m_soundFXVolume</code>, <code>m_soundMovieVolume</code>, <code>m_soundMusicVolume</code>, <code>m_soundVoicesNo</code>, <code>m_toolTips</code></td></tr>
+          <tr><td><a name="luag_class_CSoundMixer">CSoundMixer</a></td><td>Methods: <code>StartSong</code></td></tr>
+          <tr><td><a name="luag_class_CBaldurProjector">CBaldurProjector</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>PlayMovie</code></td></tr>
+          <tr><td><a name="luag_class_CScreenStart">CScreenStart</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>DismissChooseCampaignPopup</code>, <code>GetCampaign</code>, <code>GetEngineState</code>, <code>HasGameToContinue</code>, <code>OnCampaignButtonClick</code>, <code>OnContinueGame</code>, <code>OnCreatePartyButtonClick</code>, <code>OnDLCImageClick</code>, <code>OnImportCharacterButtonClick</code>, <code>OnLoadGameButtonClick</code>, <code>OnMultiPlayerButtonClick</code>, <code>OnNewGameButtonClick</code>, <code>OnOptionsButtonClick</code>, <code>OnPreGenerateButtonClick</code>, <code>OnPregenSelectButtonClick</code>, <code>OnQuitButtonClick</code>, <code>OnSoAButtonClick</code>, <code>OnTBPButtonClick</code>, <code>OnToBButtonClick</code>, <code>OnTutorialButtonClick</code>, <code>SetEngineState</code></td></tr>
+          <tr><td><a name="luag_class_CScreenDLC">CScreenDLC</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>DecrementDLCIndex</code>, <code>GetDLCBought</code>, <code>GetDLCCount</code>, <code>GetDLCDescription</code>, <code>GetDLCImage</code>, <code>GetDLCIndex</code>, <code>GetDLCName</code>, <code>GetDLCState</code>, <code>GetDLCTitle</code>, <code>GetDownloadString</code>, <code>IncrementDLCIndex</code>, <code>OnBuyButtonClick</code>, <code>OnDoneButtonClick</code>, <code>OnErrorButtonClick</code>, <code>RestorePurchases</code>, <code>SetDLCIndex</code>, <code>UpdateDLCState</code></td></tr>
+          <tr><td><a name="luag_class_CScreenCharacter">CScreenCharacter</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>GetTempSmartScriptLocal</code>, <code>IsAppearanceButtonClickable</code>, <code>IsCharacterViewable</code>, <code>IsDoneButtonClickable</code>, <code>IsDualClassButtonClickable</code>, <code>IsExportButtonClickable</code>, <code>IsInGame</code>, <code>IsLevelUpButtonClickable</code>, <code>IsMultiPlayerModifyable</code>, <code>IsReformPartyButtonClickable</code>, <code>OnAppearanceButtonClick</code>, <code>OnCancelButtonClick</code>, <code>OnCusomizeBiographyButtonClick</code>, <code>OnCustomizeButtonClick</code>, <code>OnDoneButtonClick</code>, <code>OnDualClassButtonClick</code>, <code>OnErrorButtonClick</code>, <code>OnExportButtonClick</code>, <code>OnHairSkinButtonClick</code>, <code>OnLevelUpButtonClick</code>, <code>OnPlayButtonClick</code>, <code>OnReformPartyButtonClick</code>, <code>OnScriptButtonClick</code>, <code>OnSoundsButtonClick</code>, <code>SetTempSmartScriptLocal</code></td></tr>
+          <tr><td><a name="luag_class_CScreenStore">CScreenStore</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>GetGroupCost</code>, <code>GetIdentifyCost</code>, <code>GetMenuName</code>, <code>GetPanelButtonEnabled</code>, <code>GetPanelButtonId</code>, <code>GetPanelButtonPanelId</code>, <code>GetPanelButtonSequence</code>, <code>GetPanelButtonToolTip</code>, <code>GetRoomCost</code>, <code>GetRoomType</code>, <code>GetSpellCost</code>, <code>GetStoreCost</code>, <code>GetStoreName</code>, <code>IsBuyItemButtonClickable</code>, <code>IsBuySpellButtonClickable</code>, <code>IsCloseBagButtonClickable</code>, <code>IsContainer</code>, <code>IsDonateButtonClickable</code>, <code>IsDoneButtonClickable</code>, <code>IsIdentifyItemButtonClickable</code>, <code>IsMainCancelButtonClickable</code>, <code>IsMainDoneButtonClickable</code>, <code>IsRentRoomButtonClickable</code>, <code>IsRoomTypeClickable</code>, <code>IsSellItemButtonClickable</code>, <code>IsSpriteOrderable</code>, <code>IsStealEnabled</code>, <code>IsStealItemButtonClickable</code>, <code>OnBuyDrinkButtonClick</code>, <code>OnBuyItemButtonClick</code>, <code>OnBuySpellButtonClick</code>, <code>OnCloseBagButtonClick</code>, <code>OnDonateButtonClick</code>, <code>OnIdentifyItemButtonClick</code>, <code>OnMainDoneButtonClick</code>, <code>OnRentRoomButtonClick</code>, <code>OnSellItemButtonClick</code>, <code>OnStealItemButtonClick</code>, <code>OpenBag</code>, <code>RestParty</code>, <code>SelectGroupItem</code>, <code>SelectIdentifyItem</code>, <code>SelectSpellItem</code>, <code>SelectStoreItem</code>, <code>SetGroupItemCount</code>, <code>SetRoomType</code>, <code>SetStoreItemCount</code>, <code>UpdateBuyDrinksPanel</code>, <code>UpdateBuySellPanel</code>, <code>UpdateBuySpellPanel</code>, <code>UpdateDonatePanel</code>, <code>UpdateIdentifyPanel</code>, <code>UpdateRentRoomPanel</code>, <code>UpdateStealPanel</code></td></tr>
+          <tr><td><a name="luag_class_CScreenConnection">CScreenConnection</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>CancelJoinGame</code>, <code>ClearSessions</code>, <code>HasServiceProvider</code>, <code>IsValidAddress</code>, <code>JoinGame</code>, <code>JoinGameIPAddress</code>, <code>OnJoinGameButtonClick</code>, <code>OnLoadGameButtonClick</code>, <code>OnMainCancelButtonClick</code>, <code>OnNewGameButtonClick</code>, <code>SelectServiceProvider</code>, <code>SetPlayerName</code>, <code>StopConnectingToProvider</code></td></tr>
+          <tr><td><a name="luag_class_CScreenWizSpell">CScreenWizSpell</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>CancelSequencingSpells</code>, <code>DoneSequencingSpells</code>, <code>EraseKnownSpell</code>, <code>GetSpellLevel</code>, <code>MemorizeSpell</code>, <code>OnDispellButtonClick</code>, <code>OnEraseButtonClick</code>, <code>SequenceSpell</code>, <code>SetSpellLevel</code>, <code>SpellAllowedForContingency</code>, <code>SpellSwappedInContingency</code>, <code>UnmemorizeSpell</code>, <code>UnSequenceSpell</code></td></tr>
+          <tr><td><a name="luag_class_CScreenPriestSpell">CScreenPriestSpell</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>GetSpellLevel</code>, <code>MemorizeSpell</code>, <code>SetSpellLevel</code>, <code>UnmemorizeSpell</code></td></tr>
+          <tr><td><a name="luag_class_CScreenWorld">CScreenWorld</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>CheckIfPaused</code>, <code>ContainerScrollEnabled</code>, <code>GetCurrentTimeString</code>, <code>GetHardPaused</code>, <code>GetInControlOfDialog</code>, <code>GetPickPartyCharacterId</code>, <code>GetPickPartyPortrait</code>, <code>GetPickPartyRemoveCharacterId</code>, <code>GetTopContainerItem</code>, <code>GetTopGroundItem</code>, <code>GetTopGroupItem</code>, <code>GroundScrollEnabled</code>, <code>GroupScrollEnabled</code>, <code>IsPickPartyDoneButtonClickable</code>, <code>IsPickPartyRemoveButtonClickable</code>, <code>OnContainerButtonClick</code>, <code>OnContainerScroll</code>, <code>OnDeathLoad</code>, <code>OnDeathQuit</code>, <code>OnDialogReplyClick</code>, <code>OnGroundButtonClick</code>, <code>OnGroundScroll</code>, <code>OnGroupScroll</code>, <code>OnHelpButtonClick</code>, <code>OnPickPartyDoneButtonClick</code>, <code>OnPickPartyPortraitButtonClick</code>, <code>OnQuickSaveButtonClick</code>, <code>OnSelectionButtonClick</code>, <code>RemoveCharacterFromParty</code>, <code>SetHighlightEnabled</code>, <code>StartGroundItems</code>, <code>StepDialog</code>, <code>StopGroundItems</code>, <code>SwapPortraits</code>, <code>TakeAllFromContainer</code>, <code>TogglePauseGame</code></td></tr>
+          <tr><td><a name="luag_class_CScreenMap">CScreenMap</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>DisplayExploredMap</code>, <code>GetColorChoice</code>, <code>IsNoteVisible</code>, <code>OnColorChoice</code>, <code>OnMapAddNote</code>, <code>OnUserNoteClick</code>, <code>OnUserNoteDeleteButtonClick</code>, <code>OnUserNoteDoneButtonClick</code>, <code>ToggleDisplayExploredMap</code></td></tr>
+          <tr><td><a name="luag_class_CScreenWorldMap">CScreenWorldMap</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>CenterMarker</code>, <code>IsTravelButtonClickable</code>, <code>IsTravelButtonVisible</code>, <code>OnCancelButtonClick</code>, <code>OnMapMouseDown</code>, <code>OnMapMouseMove</code>, <code>OnMapMouseUp</code>, <code>StartWorldMap</code>, <code>TravelToSelected</code></td></tr>
+          <tr><td><a name="luag_class_CScreenJournal">CScreenJournal</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a></td></tr>
+          <tr><td><a name="luag_class_CScreenInventory">CScreenInventory</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>IsMultiPlayerViewable</code>, <code>IsSpriteOrderable</code></td></tr>
+          <tr><td><a name="luag_class_CScreenOptions">CScreenOptions</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>LoadGame</code>, <code>QuitGame</code>, <code>SaveGame</code>, <code>SetEngineState</code></td></tr>
+          <tr><td><a name="luag_class_CScreenMultiPlayer">CScreenMultiPlayer</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>GetEngineState</code>, <code>KickPlayer</code>, <code>Logout</code>, <code>ModifyCharacters</code>, <code>OnCancelButtonClick</code>, <code>OnDoneButtonClick</code>, <code>OnKickPlayerButtonClick</code>, <code>OnLogoutButtonClick</code>, <code>OnMainDoneButtonClick</code>, <code>OnModifyButtonClick</code>, <code>OnModifyCharacterDelete</code>, <code>OnPermissionButtonClick</code>, <code>OnPlayerSelection</code>, <code>OnPortraitButtonClick</code>, <code>OnReadyButtonClick</code>, <code>SetCharacterSlot</code>, <code>SetImportSetting</code>, <code>SetModifiedCharacterSlot</code>, <code>ToggleAllowReformParty</code>, <code>ToggleListenToJoin</code>, <code>UpdateModifyCharacterPanel</code></td></tr>
+          <tr><td><a name="luag_class_CScreenChapter">CScreenChapter</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>IsDoneButtonClickable</code>, <code>IsReplayButtonClickable</code>, <code>OnDoneButtonClick</code>, <code>OnReplayButtonClick</code>, <code>StartTextScreen</code></td></tr>
+          <tr><td><a name="luag_class_CScreenLoad">CScreenLoad</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>DeleteGame</code>, <code>LoadGame</code>, <code>OnMainCancelButtonClick</code></td></tr>
+          <tr><td><a name="luag_class_CScreenSave">CScreenSave</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>DeleteGame</code>, <code>OnMainCancelButtonClick</code>, <code>RefreshGameSlots</code>, <code>SaveGame</code></td></tr>
+          <tr><td><a name="luag_class_CScreenCreateChar">CScreenCreateChar</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>AcceptCharacter</code>, <code>DecCurrentPortrait</code>, <code>GetCurrentPortrait</code>, <code>GetCurrentStep</code>, <code>GetEngineState</code>, <code>GetImportableCharacters</code>, <code>GetImportState</code>, <code>HasMoreMageLevels</code>, <code>IncCurrentPortrait</code>, <code>IsAbilityRecallButtonClickable</code>, <code>IsAdvancedButtonClickable</code>, <code>IsChargenComplete</code>, <code>IsDoneButtonClickable</code>, <code>IsHighLevelAbilitiesButtonClickable</code>, <code>IsMainBackButtonClickable</code>, <code>IsThiefSkillPlusMinusButtonClickable</code>, <code>OnAbilityPlusMinusButtonClick</code>, <code>OnAbilityRecallButtonClick</code>, <code>OnAbilityReRollButtonClick</code>, <code>OnAbilityStoreButtonClick</code>, <code>OnAdvancedButtonClick</code>, <code>OnAlignmentSelectButtonClick</code>, <code>OnBiographyButtonClick</code>, <code>OnCancelButtonClick</code>, <code>OnCharacterExportItemSelect</code>, <code>OnCheatyMcCheaterson</code>, <code>OnClassSelectButtonClick</code>, <code>OnDoneButtonClick</code>, <code>OnGenderSelectButtonClick</code>, <code>OnHighLevelAbilitiesButtonClick</code>, <code>OnHLAButtonClick</code>, <code>OnImportCharacterButtonClick</code>, <code>OnImportCharacterFileButtonClick</code>, <code>OnImportSaveButtonClick</code>, <code>OnKitSelectButtonClick</code>, <code>OnLearnMageSpellButtonClick</code>, <code>OnMainBackButtonClick</code>, <code>OnMainCancelButtonClick</code>, <code>OnMemorizeMageSpellButtonClick</code>, <code>OnMemorizePriestSpellButtonClick</code>, <code>OnMenuButtonClick</code>, <code>OnPlayButtonClick</code>, <code>OnPrerollCancelButtonClick</code>, <code>OnPrerollCharacterPick</code>, <code>OnProficiencyPlusMinusButtonClick</code>, <code>OnRaceSelectButtonClick</code>, <code>OnRacialEnemySelectButtonClick</code>, <code>OnSoundItemSelect</code>, <code>OnThiefSkillPlusMinusButtonClick</code>, <code>SetAbilityHelpInfo</code>, <code>SetEngineState</code>, <code>SetSpriteId</code>, <code>ShowPortraitPanel</code></td></tr>
+          <tr><td><a name="luag_class_CScreenCreateParty">CScreenCreateParty</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>OnBackButtonClick</code>, <code>OnCreateDeleteButtonClick</code>, <code>OnDoneButtonClick</code>, <code>OnPortraitButtonClick</code></td></tr>
+          <tr><td><a name="luag_class_CInfToolTip">CInfToolTip</a></td><td>Methods: <code>FormatTooltipPrefix</code></td></tr>
+          <tr><td><a name="luag_class_CScreenMovies">CScreenMovies</a></td><td>Base class: <a href="#luag_class_CBaldurEngine">CBaldurEngine</a><br />Methods: <code>IsPlayButtonClickable</code>, <code>OnCreditsButtonClick</code>, <code>OnDoneButtonClick</code>, <code>OnMovieItemSelect</code>, <code>OnPlayButtonClick</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="luag_Constants">Constants</a></div>
+    <div class="indent1">
+      These are all the constants the engine defines in Lua. The global ones are plain numbers registered by the bindings. The <code>CTimerWorld</code> ones are read-only static members of the class: they can be read through the class table (<code>CTimerWorld.TIME_DAWN</code>) or through the <code>timer</code> object (<code>timer.TIME_DAWN</code>), and they have no setter. Game time is counted in ticks: 15 ticks per second, 4500 per game hour and 108000 per day. <code>timer:GetCurrentTime()</code> returns the timer's tick counter, and <code>timer:GetCurrentHour()</code> returns (that counter modulo 108000) divided by 4500, i.e. the hour of the day (0&ndash;23).<br />
+      <br />
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="34%" />
+          <col width="8%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Value</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>CINFINITY_WEATHER_TYPE_NOWEATHER</code></td><td>0</td><td>Weather type: none. Argument of <code>C:SetWeather(type)</code>.</td></tr>
+          <tr><td><code>CINFINITY_WEATHER_TYPE_RAIN</code></td><td>1</td><td>Weather type: rain. Argument of <code>C:SetWeather(type)</code>.</td></tr>
+          <tr><td><code>CINFINITY_WEATHER_TYPE_SNOW</code></td><td>2</td><td>Weather type: snow. Argument of <code>C:SetWeather(type)</code>.</td></tr>
+          <tr><td><code>CTimerWorld.TIME_DAWN</code></td><td>27000</td><td>Start of dawn: 27000 ticks into the day = 06:00.</td></tr>
+          <tr><td><code>CTimerWorld.TIME_DAY</code></td><td>31500</td><td>Start of day: 31500 ticks into the day = 07:00.</td></tr>
+          <tr><td><code>CTimerWorld.TIME_DUSK</code></td><td>94500</td><td>Start of dusk: 94500 ticks into the day = 21:00.</td></tr>
+          <tr><td><code>CTimerWorld.TIME_NIGHT</code></td><td>99000</td><td>Start of night: 99000 ticks into the day = 22:00.</td></tr>
+          <tr><td><code>CTimerWorld.TIMESCALE_HOUR_PER_DAY</code></td><td>24</td><td>Hours in a game day.</td></tr>
+          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_LOWEST</code></td><td>1</td><td>Feedback level &ldquo;lowest&rdquo;, a value of <code>gameOptions.m_guiFeedBackLevel</code>. &dagger;</td></tr>
+          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_LOW</code></td><td>2</td><td>Feedback level &ldquo;low&rdquo;. &dagger;</td></tr>
+          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_MEDIUM</code></td><td>3</td><td>Feedback level &ldquo;medium&rdquo;. &dagger;</td></tr>
+          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_HIGH</code></td><td>4</td><td>Feedback level &ldquo;high&rdquo;. &dagger;</td></tr>
+          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_HIGHEST</code></td><td>6</td><td>Feedback level &ldquo;highest&rdquo;. Note that the value is 6; no constant has the value 5. &dagger;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+  </div>
+</div>

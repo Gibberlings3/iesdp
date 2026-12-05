@@ -1,0 +1,410 @@
+---
+title: "Engine Lua globals: character record tables"
+---
+    <div class="title_main">Engine Lua globals: character record tables</div>
+
+    <br />
+    <div class="fileHeader">Applies to:</div>
+    <div class="indent1">BGEE, BG2EE, IWDEE (patch 2.0 and later)</div>
+    <br />
+
+    <div class="fileHeader">General Description</div>
+    <div class="indent1">
+      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Tables that carry the data of the party members for the record, inventory and spellbook screens.
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="luag_Tables_character">Data tables</a></div>
+    <div class="indent1">
+      These tables are created or filled by engine code. Each structure lists the keys the engine writes and the Lua type it stores. <code>[n]</code> stands for a numeric index (lists start at 1), <code>[string]</code> for a key the engine builds at run time (for example an equipment slot name). A table written by &ldquo;assigned by&rdquo; functions is replaced as a whole; the others are created by the game's Lua and only filled by the engine. Fields called <code>strRef</code>, <code>name</code>, <code>desc</code>, <code>description</code> and <code>helpStrRef</code> that hold numbers are string references into dialog.tlk.<br />
+      <br />
+      <a name="luag_t_characters"><b>characters</b></a> &ndash; Character sheet data for the record, inventory, spellbook and party screens, keyed by character id. Rebuilt by CGameSprite::UpdateLuaStats (with UpdateLuaEquipment and UpdateLuaSpells) whenever a screen requests it (e.g. Infinity_UpdateLuaStats).<br />
+      Filled by: <code>CGameSprite::UpdateLuaStats</code>.<br />
+      Note: <code>proficiencies.weapons</code> and <code>proficiencies.fightingstyles</code> are first set to the list of proficiencies and then, by the next statement, replaced with a single <code>{current, strRef, helpStrRef}</code> record of the same name; only the record remains.<br />
+<pre>
+characters
+  [n]: table
+    AC: table
+      crushing: number
+      current: number
+      details: string
+      missile: number
+      piercing: number
+      slashing: number
+    alignment: number
+    attr: table
+      cha: table
+        base: number
+        current: number
+        extra: number (key 'str' only)
+        extraBase: number (key 'str' only)
+        strRef: number
+      con: table
+        base: number
+        current: number
+        extra: number (key 'str' only)
+        extraBase: number (key 'str' only)
+        strRef: number
+      dex: table
+        base: number
+        current: number
+        extra: number (key 'str' only)
+        extraBase: number (key 'str' only)
+        strRef: number
+      int: table
+        base: number
+        current: number
+        extra: number (key 'str' only)
+        extraBase: number (key 'str' only)
+        strRef: number
+      str: table
+        base: number
+        current: number
+        extra: number (key 'str' only)
+        extraBase: number (key 'str' only)
+        strRef: number
+      wis: table
+        base: number
+        current: number
+        extra: number (key 'str' only)
+        extraBase: number (key 'str' only)
+        strRef: number
+    biography: number
+    class: string
+    colors: table
+      hair: number
+      major: number
+      minor: number
+      skin: number
+    contingencySpells: table
+      [n]: table
+        condition: number
+        dispellable: boolean
+        resref: string
+        spells: table
+          [n]: table
+            castableCount: number
+            description: number
+            icon: string
+            index: number
+            level: number
+            masterResref: string
+            memorizedCount: number
+            memorizedIndex: number
+            name: number
+            resref: string
+        target: number
+    damage: table
+      details: string
+      detailsOffhand: string
+      max: number
+      maxOffhand: number or nil
+      min: number
+      minOffhand: number or nil
+    equipment: table
+      [string]: table
+        abilities: table
+          [n]: table
+            icon: string
+            itemNum: number
+            selected: number
+            text: string
+        abilityMode: number
+        empty: number
+        highlight: number
+        id: number
+        item: table
+          icon: string
+        slotName: string
+        tooltip: string
+        useMode: number
+        valid: number
+    gender: number
+    gold: number
+    hasClericBook: boolean
+    hasMageBook: boolean
+    hasShamanBook: boolean
+    hasSorcererBook: boolean
+    HP: table
+      current: number
+      details: string
+      max: number
+    kitDesc: string
+    mageDetails: table
+      [n]: table
+        maxMemorized: number
+        slotsRemaining: number
+    mageSpells: table
+      [n]: table
+        [n]: table
+          castableCount: number
+          description: number
+          icon: string
+          index: number
+          level: number
+          masterResref: string
+          memorizedCount: number
+          memorizedIndex: number
+          name: number
+          resref: string
+    name: string
+    PC: number
+    portrait: string
+    priestDetails: table
+      [n]: table
+        maxMemorized: number
+        slotsRemaining: number
+    priestSpells: table
+      [n]: table
+        [n]: table
+          castableCount: number
+          description: number
+          icon: string
+          index: number
+          level: number
+          masterResref: string
+          memorizedCount: number
+          memorizedIndex: number
+          name: number
+          resref: string
+    proficiencies: table
+      ability: table
+        [n]: table
+          current: string
+          helpStrRef: number
+          strRef: number
+      baseTHAC0: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      class_skills: table
+        [n]: table
+          current: string
+          helpStrRef: number
+          strRef: number
+      crushingACMod: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      currentScript: string
+      details: string
+      fightingstyles: table
+        current: string
+        helpStrRef: number
+        strRef: number
+        [n]: table
+          current: string
+          helpStrRef: number
+          strRef: number
+      lore: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      missileACMod: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      numAttacks: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      piercingACMod: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      reputation: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      resistances: string
+      saveBreath: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      saveDeath: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      savePoly: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      saveSpell: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      saveWand: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      savingThrows: string
+      slashingACMod: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      THAC0Left: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      THAC0Right: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      weapons: table
+        current: string
+        helpStrRef: number
+        strRef: number
+        [n]: table
+          current: string
+          helpStrRef: number
+          strRef: number
+      weaponStyleBonus: string or nil
+    race: number
+    sequencerSpells: table
+      [n]: table
+        dispellable: boolean
+        resref: string
+        spells: table
+          [n]: table
+            castableCount: number
+            description: number
+            icon: string
+            index: number
+            level: number
+            masterResref: string
+            memorizedCount: number
+            memorizedIndex: number
+            name: number
+            resref: string
+    Stats: table
+      bestenemy: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      chapkills: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      chapxpvalue: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      favspell: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      favweapon: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      gamekills: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      gamexpvalue: table
+        current: string
+        helpStrRef: number
+        strRef: number
+      partychapkills: table
+        base: number
+        current: number
+        extra: number (key 'str' only)
+        extraBase: number (key 'str' only)
+        strRef: number
+      partychapxp: table
+        base: number
+        current: number
+        extra: number (key 'str' only)
+        extraBase: number (key 'str' only)
+        strRef: number
+      partygamekills: table
+        base: number
+        current: number
+        extra: number (key 'str' only)
+        extraBase: number (key 'str' only)
+        strRef: number
+      partygamexp: table
+        base: number
+        current: number
+        extra: number (key 'str' only)
+        extraBase: number (key 'str' only)
+        strRef: number
+      timespent: table
+        current: string
+        helpStrRef: number
+        strRef: number
+    statusEffects: table
+      [string]: table
+        bam: string
+        current: number
+        strRef: number
+    THAC0: table
+      current: number
+      details: string
+      detailsOffhand: string
+      offhand: number or nil
+    weaponName: string
+</pre>
+      <a name="luag_t_tempStats"><b>tempStats</b></a> &ndash; Character stats with and without a candidate item equipped, used for item comparison. &dagger;<br />
+      Filled by: <code>CGameSprite::GetRatingWithItem</code>.<br />
+<pre>
+tempStats
+  [n]: table
+    AC: number
+    currentHP: number
+    dmgMax: number
+    dmgMin: number
+    equippedItem: string
+    maxHP: number
+    tempItem: string
+    THAC0: number
+</pre>
+      <a name="luag_t_scriptList"><b>scriptList</b></a> &ndash; AI script names listed on the record screen. &dagger;<br />
+      Assigned by: <code>CScreenCharacter::RefreshScripts</code>.<br />
+<pre>
+scriptList
+  [n]: string
+</pre>
+      <a name="luag_t_list_GUIREC_20_5"><b>list_GUIREC_20_5</b></a> &ndash; Sound set names listed on the record screen. &dagger;<br />
+      Assigned by: <code>CScreenCharacter::OnSoundsButtonClick</code>.<br />
+<pre>
+list_GUIREC_20_5
+  [n]: string
+</pre>
+      <a name="luag_t_contingencyConditions"><b>contingencyConditions</b></a> &ndash; Conditions offered when creating a contingency. &dagger;<br />
+      Assigned by: <code>CScreenWizSpell::UpdateMainPanel</code>.<br />
+<pre>
+contingencyConditions
+  [n]: table
+    desc: number
+    strref: number
+</pre>
+      <a name="luag_t_contingencyTargets"><b>contingencyTargets</b></a> &ndash; Targets offered when creating a contingency. &dagger;<br />
+      Assigned by: <code>CScreenWizSpell::UpdateMainPanel</code>.<br />
+<pre>
+contingencyTargets
+  [n]: table
+    desc: number
+    strref: number
+</pre>
+      <a name="luag_t_sequencerSpells"><b>sequencerSpells</b></a> &ndash; Spells chosen for the sequencer or contingency being built; set to nil when done. &dagger;<br />
+      Assigned by: <code>CScreenWizSpell::DoneSequencingSpells</code>, <code>CScreenWizSpell::OnContingency</code>.<br />
+<pre>
+sequencerSpells
+  [n]: table
+    castableCount: number
+    description: number
+    icon: string
+    index: number
+    level: number
+    masterResref: string
+    memorizedCount: number
+    memorizedIndex: number
+    name: number
+    resref: string
+</pre>
+    </div>
+    <br />
+
+  </div>
+</div>

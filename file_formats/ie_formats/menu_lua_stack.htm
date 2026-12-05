@@ -1,0 +1,56 @@
+---
+title: "MENU Lua interface: menu stack and geometry"
+---
+    <div class="title_main">MENU Lua interface: menu stack and geometry</div>
+
+    <br />
+    <div class="fileHeader">Applies to:</div>
+    <div class="indent1">BGEE, BG2EE, IWDEE (patch 2.0 and later)</div>
+    <br />
+
+    <div class="fileHeader">General Description</div>
+    <div class="indent1">
+      This page belongs to the <a href="menu_lua.htm">MENU Lua interface</a> reference. Functions that open, close and move menus.
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="menulua_Functions_stack">Functions</a></div>
+    <div class="indent1">
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="34%" />
+          <col width="14%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Call</th>
+            <th>Returns</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tbody>
+          <tr><th colspan="3">Menu stack</th></tr>
+          <tr><td><code>Infinity_PushMenu(name, panel, state)</code></td><td>&ndash;</td><td>Pushes the menu onto the menu stack. It also reads the menu's <code>modal</code> value to adjust the mouse cursor, and saves the world view position. &dagger;</td></tr>
+          <tr><td><code>Infinity_PopMenu()</code><br /><code>Infinity_PopMenu(name, panel, state)</code></td><td>&ndash;</td><td>With no arguments, closes the top menu. With a name, closes that menu if it is on the stack. Before closing, it runs the <code>actionexit</code> code of the item under the mouse if that item belongs to the menu.</td></tr>
+          <tr><td><code>Infinity_TransitionMenu(name, panel, state)</code></td><td>&ndash;</td><td>When a menu is open, records a transition from the top menu to the named menu. When the stack is empty, pushes the named menu. &dagger;</td></tr>
+          <tr><td><code>Infinity_IsMenuOnStack(name)</code></td><td><code>1</code> or <code>nil</code></td><td>Whether the named menu is currently on the stack.</td></tr>
+          <tr><td><code>Infinity_GetCurrentScreenName()</code></td><td>string</td><td>Name of the top menu, or <code>""</code> if the stack is empty.</td></tr>
+          <tr><td><code>Infinity_SetBackground(name)</code><br /><code>Infinity_SetBackground(nil)</code></td><td>&ndash;</td><td>Makes the menu (with panel 0 and state 0) the background menu. The old background menu receives a close event and the new one an open event. With an explicit <code>nil</code>, clears the background menu without any events.</td></tr>
+          <tr><td><code>Infinity_SetOverlay(name)</code><br /><code>Infinity_SetOverlay(nil)</code></td><td>&ndash;</td><td>Does the same as <code>Infinity_SetBackground</code>, for the overlay menu.</td></tr>
+          <tr><td><code>Infinity_SetLanguage(language, subtitles)</code></td><td>&ndash;</td><td>Writes the language and subtitle options to the INI. It then switches the game language, reloads the dialog files, runs the Lua resource <code>L_<i>language</i></code> and translates all menus again from their original strings. 2.7.3.0 also writes the font-zoom option.</td></tr>
+
+          <tr><th colspan="3">Menu geometry</th></tr>
+          <tr><td><code>Infinity_GetMenuArea(name)</code></td><td><i>x, y, w, h</i></td><td>The menu's <code>offset</code> (<i>x, y</i>) and <code>size</code> (<i>w, h</i>), for the menu with panel 0 and state 0.</td></tr>
+          <tr><td><code>Infinity_GetOffset(name)</code></td><td><i>x, y</i></td><td>The menu's <code>offset</code> (panel 0, state 0).</td></tr>
+          <tr><td><code>Infinity_SetOffset(name, x, y)</code></td><td>&ndash;</td><td>Sets the menu's <code>offset</code>. A <code>nil</code> argument leaves that coordinate unchanged.</td></tr>
+          <tr><td><code>Infinity_GetMousePosition()</code></td><td><i>x, y</i></td><td>Mouse position converted to user-interface coordinates for the top menu. &dagger;</td></tr>
+
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+  </div>
+</div>

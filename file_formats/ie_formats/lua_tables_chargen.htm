@@ -1,0 +1,145 @@
+---
+title: "Engine Lua globals: character creation tables"
+---
+    <div class="title_main">Engine Lua globals: character creation tables</div>
+
+    <br />
+    <div class="fileHeader">Applies to:</div>
+    <div class="indent1">BGEE, BG2EE, IWDEE (patch 2.0 and later)</div>
+    <br />
+
+    <div class="fileHeader">General Description</div>
+    <div class="indent1">
+      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Tables that carry the state of the character creation and party creation screens.
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="luag_Tables_chargen">Data tables</a></div>
+    <div class="indent1">
+      These tables are created or filled by engine code. Each structure lists the keys the engine writes and the Lua type it stores. <code>[n]</code> stands for a numeric index (lists start at 1), <code>[string]</code> for a key the engine builds at run time (for example an equipment slot name). A table written by &ldquo;assigned by&rdquo; functions is replaced as a whole; the others are created by the game's Lua and only filled by the engine. Fields called <code>strRef</code>, <code>name</code>, <code>desc</code>, <code>description</code> and <code>helpStrRef</code> that hold numbers are string references into dialog.tlk.<br />
+      <br />
+      <a name="luag_t_chargen"><b>chargen</b></a> &ndash; State of the character creation screen: the option lists of each creation step and the current selection details. &dagger;<br />
+      Filled by: <code>CScreenCreateChar::OnAbilityPlusMinusButtonClick</code>, <code>CScreenCreateChar::OnDoneButtonClick</code>, <code>CScreenCreateChar::OnMenuButtonClick</code>, <code>CScreenCreateChar::OnPrerollCharacterPick</code>, <code>CScreenCreateChar::ResetGenderPanel</code>, <code>CScreenCreateChar::ResetMemorizeMagePanel</code>, <code>CScreenCreateChar::ResetMemorizePriestPanel</code>, <code>CScreenCreateChar::UpdateAbilitiesPanel</code>, <code>CScreenCreateChar::UpdateChooseMagePanel</code>, <code>CScreenCreateChar::UpdateClassPanel</code>, <code>CScreenCreateChar::UpdateHatedRacePanel</code>, <code>CScreenCreateChar::UpdateHighLevelAbilitiesPanel</code>, <code>CScreenCreateChar::UpdateMainPanel</code>, <code>CScreenCreateChar::UpdateMemorizeMagePanel</code>, <code>CScreenCreateChar::UpdateMemorizePriestPanel</code>, <code>CScreenCreateChar::UpdateProficienciesPanel</code>.<br />
+<pre>
+chargen
+  ability: table
+    [n]: table
+      roll: string
+  abilityReachedMax: boolean
+  abilityReachedMin: boolean
+  alignment: table
+    [n]: table
+      desc: number
+      id: number
+      name: number
+  charInfo: string
+  choose_spell: table
+    [n]: table
+      count: number
+      enabled: boolean
+      key: string
+  class: table
+    [n]: table
+      desc: number
+      id: number
+      name: number
+  currentSpellLevelChoice: number
+  customSound: table
+    [n]: string
+  extraAbilityPoints: number
+  extraProficiencySlots: number
+  extraSkillPoints: number
+  extraSpells: number
+  hatedRace: table
+    [n]: table
+      desc: number
+      id: number
+      name: number
+  helpText: string
+  HLAs: table
+    [n]: table
+      canAdd: boolean
+      canSubtract: boolean
+      count: number
+      description: number
+      icon: string
+      name: number
+      resref: string
+  information: string
+  kit: table
+    [n]: table
+      desc: number
+      id: number
+      name: number
+  levelInfo: string
+  levelingUp: boolean
+  name: string
+  numHLAs: number
+  portrait: string
+  proficiency: table
+    [n]: table
+      desc: number
+      id: number
+      max: number
+      min: number
+      name: number
+      value: number
+  races: table
+    [n]: table
+      desc: number
+      id: number
+      name: number
+  thief_skill: table
+    [n]: table
+      description: number
+      id: number
+      name: number
+      value: number
+  title: string
+  totalRoll: number
+</pre>
+      <a name="luag_t_character_select"><b>character_select</b></a> &ndash; Pre-rolled characters offered by character creation. &dagger;<br />
+      Assigned by: <code>CScreenCreateChar::ResetPrerollPanel</code>.<br />
+<pre>
+character_select
+  [n]: table
+    desc: string
+    id: number
+    name: string
+    portrait: string
+</pre>
+      <a name="luag_t_prerollCharacters"><b>prerollCharacters</b></a> &ndash; Importable characters (character creation). &dagger;<br />
+      Assigned by: <code>CScreenCreateChar::GetImportableCharacters</code>.<br />
+<pre>
+prerollCharacters
+  [n]: table
+    description: string
+    file: string
+    image: string
+    name: string
+</pre>
+      <a name="luag_t_mageSpells"><b>mageSpells</b></a> &ndash; Mage spells per level offered by character creation. &dagger;<br />
+      Assigned by: <code>CScreenCreateChar::ResetSpellTables</code>.<br />
+<pre>
+mageSpells
+  [n]: table
+</pre>
+      <a name="luag_t_priestSpells"><b>priestSpells</b></a> &ndash; Priest spells per level offered by character creation. &dagger;<br />
+      Assigned by: <code>CScreenCreateChar::ResetSpellTables</code>.<br />
+<pre>
+priestSpells
+  [n]: table
+</pre>
+      <a name="luag_t_spellBook"><b>spellBook</b></a> &ndash; Spell selection state of character creation (learn spells). &dagger;<br />
+      Assigned by: <code>CScreenCreateChar::UpdateChooseMagePanel</code>.<br />
+<pre>
+spellBook
+  choose_spell: table
+  extraSpells: number
+  [n]: table
+</pre>
+    </div>
+    <br />
+
+  </div>
+</div>

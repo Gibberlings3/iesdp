@@ -1,0 +1,92 @@
+---
+title: "Engine Lua globals: functions the engine expects"
+---
+    <div class="title_main">Engine Lua globals: functions the engine expects</div>
+
+    <br />
+    <div class="fileHeader">Applies to:</div>
+    <div class="indent1">BGEE, BG2EE, IWDEE (patch 2.0 and later)</div>
+    <br />
+
+    <div class="fileHeader">General Description</div>
+    <div class="indent1">
+      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Lua functions and variables that the engine calls or reads but does not define.
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="luag_Expected">Functions the engine expects</a></div>
+    <div class="indent1">
+      The engine calls these global Lua functions but does not define them; the game's own Lua code (UI.MENU and the Lua resources it loads) has to. Arguments are listed in order with the Lua type the engine pushes; where several argument lists are shown, different call sites pass different types.<br />
+      <br />
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="22%" />
+          <col width="18%" />
+          <col width="28%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Arguments</th>
+            <th>Called by</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>buildQuestsTable</code></td><td>()</td><td><code>CBaldurChitin::Init</code>, <code>CInfGame::UpdateTokens</code></td><td>Rebuild the quest list (journal). &dagger;</td></tr>
+          <tr><td><code>chapterText</code></td><td>()</td><td><code>CScreenMultiPlayer::SetMultiplayerScreenInformation</code></td><td>Called for the chapter text of the multiplayer screen. &dagger;</td></tr>
+          <tr><td><code>checkDoubleClickScheduled</code></td><td>(string)</td><td><code>CMessageContainerAddItem::Run</code></td><td>Called when an item is added to a container, with the item's resource name. &dagger;</td></tr>
+          <tr><td><code>checkEntryComplete</code></td><td>(number, number)</td><td><code>CGameJournal::AddEntry</code></td><td>Called when a journal entry is added (entry string reference and type). &dagger;</td></tr>
+          <tr><td><code>clearCharacterSlot</code></td><td>(number, boolean)</td><td><code>CInfGame::ClearCharacterSlot</code>, <code>CNetwork::OnCloseSession</code>, <code>CScreenMultiPlayer::SetMultiplayerScreenInformation</code></td><td>Clear a character slot of the multiplayer screen. &dagger;</td></tr>
+          <tr><td><code>clearPlayerSlot</code></td><td>(number, boolean)</td><td><code>CNetwork::OnCloseSession</code>, <code>CScreenMultiPlayer::SetMultiplayerScreenInformation</code></td><td>Clear a player slot of the multiplayer screen. &dagger;</td></tr>
+          <tr><td><code>clearSessionsBefore</code></td><td>(number)</td><td><code>DPProviderJingle::Pump</code></td><td>Forget multiplayer sessions older than the given time. &dagger;</td></tr>
+          <tr><td><code>connectionBuildGameList</code></td><td>()</td><td><code>XmppHandler::Pump</code></td><td>Rebuild the list of online games. &dagger;</td></tr>
+          <tr><td><code>destroyMemorizationSparkle</code></td><td>(number)</td><td><code>CScreenPriestSpell::TimerAsynchronousUpdate</code>, <code>CScreenWizSpell::TimerAsynchronousUpdate</code></td><td>Remove the memorisation effect of a spellbook slot. &dagger;</td></tr>
+          <tr><td><code>getDialogButtonEnabled</code></td><td>()</td><td><code>CScreenWorld::OnKeyDown</code></td><td>Whether the dialog continue/end button is enabled (result read as a number/boolean). &dagger;</td></tr>
+          <tr><td><code>getUiString</code></td><td>(string)</td><td><code>CGameOptions::SetDifficulty</code>, <code>CGameOptions::SetStoryMode</code>, <code>CGameSprite::UpdateLuaStats</code>, <code>CScreenCharacter::OnDoneButtonClick</code>, <code>CScreenCharacter::OnScriptItemSelect</code>, <code>CScreenCharacter::RefreshScripts</code>, <code>CScreenMap::UpdateMainPanel</code>, <code>CScreenMultiPlayer::SetMultiplayerScreenInformation</code>, <code>CScreenStore::OnRentRoomButtonClick</code>, <code>translateString</code>, <code>yy_reduce</code></td><td>Translate a UI string key (2.7.3.0; the key is passed as a string and the translated text is returned).</td></tr>
+          <tr><td><code>keyExists</code></td><td>(string, number)</td><td><code>CInfButtonArray::UpdateButtons</code></td><td>Whether a key binding exists (action bar). &dagger;</td></tr>
+          <tr><td><code>log</code></td><td>(string)</td><td><code>Infinity_Log</code></td><td>Called by Infinity_Log with the message.</td></tr>
+          <tr><td><code>matchMultiplayerGameType</code></td><td>(string)</td><td><code>CScreenMultiPlayer::SetMultiplayerScreenInformation</code></td><td>Select the multiplayer game type entry. &dagger;</td></tr>
+          <tr><td><code>popSidebars</code></td><td>()</td><td><code>CScreenWizSpell::EngineDeactivated</code>, <code>CScreenWorld::EngineDeactivated</code></td><td>Hide the side bars when the spellbook or game screen deactivates. &dagger;</td></tr>
+          <tr><td><code>popupDetails</code></td><td>(number, number, number, string)</td><td><code>CInfButtonArray::OnRButtonPressed</code></td><td>Show the details popup of an action bar item. &dagger;</td></tr>
+          <tr><td><code>popupInfo</code></td><td>(number)</td><td><code>CScreenCharacter::OnRestButtonClick</code>, <code>CScreenCreateChar::OnDoneButtonClick</code>, <code>CScreenSave::SaveGame</code>, <code>CScreenStore::OnBuyDrinkButtonClick</code>, <code>CScreenStore::OnBuyItemButtonClick</code>, <code>CScreenStore::OnBuySpellButtonClick</code>, <code>CScreenStore::OnIdentifyItemButtonClick</code>, <code>CScreenStore::OnRentRoomButtonClick</code>, <code>CScreenStore::OnSellItemButtonClick</code></td><td>Show an information popup with a string reference. &dagger;</td></tr>
+          <tr><td><code>printIni</code></td><td>(light userdata)</td><td><code>chWriteInifile</code></td><td>Write the INI options out (called while saving the INI, with the file handle). &dagger;</td></tr>
+          <tr><td><code>pushSidebars</code></td><td>()</td><td><code>CScreenWizSpell::EngineActivated</code>, <code>CScreenWorld::EngineActivated</code></td><td>Show the side bars when the spellbook or game screen activates. &dagger;</td></tr>
+          <tr><td><code>refreshMageBook</code></td><td>()</td><td><code>CScreenWizSpell::SequenceSpell</code>, <code>CScreenWizSpell::UnSequenceSpell</code>, <code>CScreenWizSpell::UpdateMainPanel</code></td><td>Refresh the mage spellbook screen. &dagger;</td></tr>
+          <tr><td><code>refreshMageContingency</code></td><td>()</td><td><code>CScreenWizSpell::OnDispellButtonClick</code></td><td>Refresh the contingency display. &dagger;</td></tr>
+          <tr><td><code>refreshPriestBook</code></td><td>()</td><td><code>CScreenPriestSpell::UpdateMainPanel</code></td><td>Refresh the priest spellbook screen. &dagger;</td></tr>
+          <tr><td><code>removeUserEntry</code></td><td>(number)</td><td><code>CGameJournal::ChangeEntry</code></td><td>Remove a user journal entry. &dagger;</td></tr>
+          <tr><td><code>resizeDialog</code></td><td>()</td><td><code>CScreenWorld::DisplayText</code></td><td>Resize the dialog panel after new text. &dagger;</td></tr>
+          <tr><td><code>setChapterBackground</code></td><td>(number)</td><td><code>CScreenChapter::SwitchMainPanel</code></td><td>Set the background of the chapter screen. &dagger;</td></tr>
+          <tr><td><code>showItemDescription</code></td><td>(number)</td><td><code>CInfButtonArray::OnRButtonPressed</code></td><td>Show the description of an action bar item. &dagger;</td></tr>
+          <tr><td><code>storeRest</code></td><td>()</td><td><code>CScreenStore::OnRentRoomButtonClick</code></td><td>Rest at the inn (store screen). &dagger;</td></tr>
+          <tr><td><code>t</code></td><td>(string)</td><td><code>CGameOptions::SetDifficulty</code>, <code>CGameOptions::SetStoryMode</code>, <code>CGameSprite::UpdateLuaStats</code>, <code>CScreenCharacter::OnDoneButtonClick</code>, <code>CScreenCharacter::OnScriptItemSelect</code>, <code>CScreenCharacter::RefreshScripts</code>, <code>CScreenMap::UpdateMainPanel</code>, <code>CScreenMultiPlayer::SetMultiplayerScreenInformation</code>, <code>CScreenStore::OnRentRoomButtonClick</code>, <code>translateString</code>, <code>yy_reduce</code></td><td>Translation function used by the MENU parser in 2.6.6.0 (same role as getUiString).</td></tr>
+          <tr><td><code>tick_cucumber</code></td><td>()</td><td><code>CChitin::Update</code></td><td>Per-frame hook of the test-automation support (only with that support enabled). &dagger;</td></tr>
+          <tr><td><code>toggleSidebar</code></td><td>(string)</td><td><code>CScreenWorld::OnKeyUp</code></td><td>Toggle a side bar (LEFT or RIGHT). &dagger;</td></tr>
+          <tr><td><code>unmemorizingMageSpell</code></td><td>(string)</td><td><code>CScreenWizSpell::UnmemorizeSpell</code></td><td>Called when a mage spell is unmemorised. &dagger;</td></tr>
+          <tr><td><code>unmemorizingPriestSpell</code></td><td>(string)</td><td><code>CScreenPriestSpell::UnmemorizeSpell</code></td><td>Called when a priest spell is unmemorised. &dagger;</td></tr>
+          <tr><td><code>updateJournalEntry</code></td><td>(number, number, number, number, string)</td><td><code>CGameJournal::UpdateJournalEntry</code></td><td>Update a journal entry. &dagger;</td></tr>
+          <tr><td><code>updateMPChatPreview</code></td><td>(string)</td><td><code>CScreenWorld::DisplayChatMessage</code></td><td>Show a new multiplayer chat line. &dagger;</td></tr>
+          <tr><td><code>updateMultiplayerCharacterSlot</code></td><td>(number, string, boolean) | (number, string, number) | (number, string, string)</td><td><code>CScreenMultiPlayer::SetMultiplayerScreenInformation</code></td><td>Update a character slot of the multiplayer screen. &dagger;</td></tr>
+          <tr><td><code>updateMultiplayerPlayerSlot</code></td><td>(number, string, number) | (number, string, string)</td><td><code>CScreenMultiPlayer::SetMultiplayerScreenInformation</code></td><td>Update a player slot of the multiplayer screen. &dagger;</td></tr>
+          <tr><td><code>updateMultiplayerSessionData</code></td><td>(string, string, string, string, number)</td><td><code>CScreenMultiPlayer::SetMultiplayerScreenInformation</code></td><td>Update the session information of the multiplayer screen. &dagger;</td></tr>
+          <tr><td><code>autopickMageSpells</code></td><td>run as a Lua statement</td><td><code>CScreenCreateChar::UpdateChooseMagePanel</code></td><td>Pick the initial mage spells automatically (character creation). &dagger;</td></tr>
+          <tr><td><code>initQuests</code></td><td>run as a Lua statement</td><td><code>CInfGame::InitGame</code></td><td>Initialise the quest list when a game starts. &dagger;</td></tr>
+          <tr><td><code>loadBindings</code></td><td>run as a Lua statement</td><td><code>CInfGame::InitGame</code>, <code>CInfGame::LoadKeymap</code></td><td>Load key bindings. &dagger;</td></tr>
+          <tr><td><code>removeStringTokenLua</code></td><td>run as a Lua statement</td><td><code>CScreenDLC::GetDownloadString</code></td><td>Remove a string token. &dagger;</td></tr>
+          <tr><td><code>resetStatsDisplay</code></td><td>run as a Lua statement</td><td><code>CScreenInventory::SwapWithPortrait</code>, <code>CScreenInventory::SwapWithSlot</code></td><td>Refresh the inventory stats after an equipment change. &dagger;</td></tr>
+          <tr><td><code>sortSaves</code></td><td>run as a Lua statement</td><td><code>CScreenLoad::RefreshGameSlots</code>, <code>CScreenSave::RefreshGameSlots</code></td><td>Sort gameSaves. &dagger;</td></tr>
+          <tr><td><code>updateAttrTable</code></td><td>run as a Lua statement</td><td><code>CInfGame::ChangeBiography</code>, <code>CScreenCharacter::UpdateMainPanel</code>, <code>Infinity_OnPortraitLClick</code></td><td>Refresh the attribute table of the record screen. &dagger;</td></tr>
+          <tr><td><code>updateChatViewed</code></td><td>run as a Lua statement</td><td><code>CScreenWorld::DisplayChatMessage</code></td><td>Mark multiplayer chat as viewed. &dagger;</td></tr>
+        </tbody>
+      </table>
+      <br />
+      The engine also reads these globals, which the game's Lua code sets (for example the variables of MENU edit fields):<br />
+      <br />
+      <code>connectionIsHosting</code> (<code>CScreenConnection::JoinGame</code>, <code>CScreenConnection::TimerAsynchronousUpdate</code>), <code>currentAnimationID</code> (<code>Infinity_InstanceAnimation</code>), <code>currentChargenAlignment</code> (<code>CScreenCreateChar::IsDoneButtonClickable</code>), <code>currentContingencyCondition</code> (<code>CScreenWizSpell::DoneSequencingSpells</code>), <code>currentContingencyTarget</code> (<code>CScreenWizSpell::DoneSequencingSpells</code>), <code>debugResponseIndex</code> (<code>CGameDialogSprite::AsynchronousUpdate</code>), <code>draggedPortrait</code> (<code>CGameArea::AIUpdate</code>), <code>engine_mode</code> (<code>initEngineSettings</code>), <code>engine_name</code> (<code>initEngineSettings</code>), <code>font_colors</code> (<code>CVidFont::SetResRef</code>), <code>fontcolors</code> (<code>drawLetters</code>, <code>fontIsCommandLetter</code>), <code>languages</code> (<code>dimmInit</code>), <code>length</code> (<code>?0DPProviderEnet</code>), <code>list_GUICG_18_2</code> (<code>CScreenCreateChar::IsDoneButtonClickable</code>), <code>list_GUICG_18_4</code> (<code>CScreenCreateChar::IsDoneButtonClickable</code>), <code>listMetaInfo</code> (<code>RenderListCallback</code>), <code>loc_screenshot</code> (<code>CChitin::ProcessEvents</code>), <code>mouseOverPortrait</code> (<code>CScreenWorld::AsynchronousUpdate</code>, <code>eventMenu</code>), <code>mouseOverQuicklootContainer</code> (<code>CScreenWorld::AsynchronousUpdate</code>), <code>mulitplayerPreexistingDifficulty</code> (<code>CScreenConnection::HandleEMEvent</code>), <code>nameToItem</code> (<code>findItemByName</code>), <code>options</code> (<code>BGDefaultPrivateProfileString</code>, <code>BGRemovePrivateProfileObject</code>), <code>package</code> (<code>enableCucumberSupport</code>), <code>popup2Button</code> (<code>CScreenStore::OnRentRoomButtonClick</code>), <code>purchasedDLC</code> (<code>CPlatform::HasDLC</code>, <code>CPlatform::HasDLCContent</code>), <code>standalone</code> (<code>initEngineSettings</code>), <code>storeCurMenuId</code> (<code>CScreenStore::IsBuySpellButtonClickable</code>, <code>CScreenStore::IsCharacterInRange</code>), <code>styles</code> (<code>yy_reduce</code>), <code>uiMenuStack</code> (<code>restoreMenuStack</code>), <code>usingSODStartMenu</code> (<code>CScreenStart::TimerAsynchronousUpdate</code>).<br />
+    </div>
+    <br />
+
+  </div>
+</div>

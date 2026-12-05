@@ -12,7 +12,9 @@ title: "MENU Lua interface"
     <div class="indent1">
       This page lists the parts of the engine's Lua interface that deal with <a href="menu_v1.htm">MENU</a> menus and items: the global variables the engine creates or reads for them, and the Lua functions that operate on them. It does not cover the rest of the engine's Lua functions, nor the Lua code that the games ship in their own <code>UI.MENU</code> and Lua files. The other globals the engine defines (engine objects such as <code>game</code> and <code>worldScreen</code>, data tables such as <code>characters</code> and <code>chargen</code>, and the callbacks it expects) are listed on the <a href="lua_globals.htm">Engine Lua globals</a> page.<br />
       <br />
-      The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. All six builds register the same menu functions with the same arguments. Descriptions marked &dagger; are inferred from the engine's own field and function names; the code that consumes them was not traced in detail.<br />
+      The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. All six builds register the same menu functions with the same arguments.<br />
+      <br />
+      <b>Verification.</b> The parameter and return types on the function pages come from the Lua C API calls in each engine handler: <code>lua_tolstring</code> (string), <code>lua_tonumberx</code> (number), <code>lua_touserdata</code> (light userdata), a <code>lua_type</code> test before the read (the argument may be <code>nil</code>), and <code>lua_push*</code> for the return values. The handlers were located through <code>uiLoadFunctions</code>, which registers them, and for each of them the sequence of named calls is the same in all six builds, with one exception: <code>Infinity_SetLanguage</code> in 2.6.6.0 does not write the font-zoom option. For the handlers whose behaviour is described in detail (<code>Infinity_PushMenu</code>, <code>Infinity_TransitionMenu</code>, <code>Infinity_GetMousePosition</code>, <code>Infinity_FocusTextEdit</code>, <code>Infinity_StartItemCapture</code>, <code>Infinity_ScrollLists</code>, <code>Infinity_SelectListItem</code>, <code>Infinity_SelectDialogueOption</code> and <code>Infinity_GetCurrentScreenName</code>) and for the engine function <code>drawTop</code>, the complete instruction sequences were compared with addresses masked and are identical in all six builds, except for the offset of the flag that <code>Infinity_PushMenu</code> sets in the video object (0x19C in 2.6.6.0, 0x1A0 in 2.7.3.0). The description of the edit, slider and toggle variables is based on the engine functions <code>drawItem</code>, <code>pushButton</code>, <code>setSlider</code>, <code>editTextInput</code>, <code>startEditCapture</code>, <code>continueEditCapture</code>, <code>stopEditCapture</code>, <code>updateEditCursorPosition</code>, <code>getItemTextHeight</code>, <code>setListRowCellSelected</code> and <code>Infinity_EnterEdit</code>; all of them except <code>drawItem</code> (about 2,330 instructions, whose sequence of Lua API calls with their literal arguments is the same in all six builds) have identical masked instruction sequences in all six builds. The parameter names that the text quotes (<code>e</code>, <code>p</code>) are the same in the PDBs of all six builds. The comparison was repeated with every call target replaced by the name of the called function (from the PDB or the Lua API); the result for these functions is the same. The format strings and names that the descriptions quote (<code>return %s</code>, <code>%s = %d</code>, <code>list%p</code>, <code>WORLD_DIALOG</code>, <code>rowNumber</code>, <code>rowSelected</code>) were decoded in each of the six builds and are the same. The field names and offsets on the function pages (for example <code>uiMenu.modal</code> or <code>scrollbar.top</code>) were read from the PDB type records and are the same in all six builds.<br />
       <br />
       <b>Item handles.</b> Several functions take or return an <i>item</i>: a Lua light userdata that points to the engine's record of a menu item. Handles come from <code>nameToItem</code>, <code>Infinity_FindUIItemByName</code>, <code>Infinity_GetMenuItemByName</code>, <code>Infinity_FindItemWithBam</code> or <code>Infinity_FindItemWithText</code>. Functions that take an item <i>name</i> look it up in <code>nameToItem</code>.<br />
     </div>
@@ -46,7 +48,11 @@ title: "MENU Lua interface"
           <tr><td><code>styles</code></td><td>Read by engine</td><td>Table of text styles used by <code>text style</code>, read while the MENU file is parsed.</td></tr>
           <tr><td><code>fontcolors</code></td><td>Read by engine</td><td>Table that maps colour names (and numbers as text) to hexadecimal colour strings. MENU <i>color</i> values read it while the file is parsed, and the font renderer reads it as well.</td></tr>
           <tr><td><code>currentAnimationID</code></td><td>Read by engine</td><td>Read by <code>Infinity_InstanceAnimation</code> as the instance number of the new item. The engine never changes it, so the Lua code must set it.</td></tr>
-          <tr><td>edit, slider and toggle variables</td><td>Read and written</td><td>The globals named by an item's <code>var</code>, <code>position</code> and <code>toggle</code> strings. <code>Infinity_EnterEdit</code> assigns the <code>var</code> variable. &dagger;</td></tr>
+          <tr><td>edit, slider and toggle variables</td><td>Read and written</td><td>Named by strings of the item; the engine functions that use them are listed (all identical in the six builds; <code>drawItem</code> as described in the verification paragraph).
+            <b>Edit</b> (<code>var</code>, a string): read with <code>lua_tolstring</code> by <code>drawItem</code>, <code>getItemTextHeight</code>, <code>startEditCapture</code>, <code>editTextInput</code>, <code>continueEditCapture</code>, <code>updateEditCursorPosition</code> and <code>stopEditCapture</code>; written with <code>lua_pushstring</code> and <code>lua_setglobal</code> by <code>editTextInput</code>, <code>continueEditCapture</code> (two places), <code>stopEditCapture</code> and <code>Infinity_EnterEdit</code>.
+            <b>List</b> (<code>var</code> of an item that has a <code>list</code>, a number): read with <code>lua_tonumberx</code> into the list's <code>selected</code> field by <code>Infinity_SelectListItem</code> and <code>Infinity_SelectDialogueOption</code>; written by <code>setListRowCellSelected</code>, which takes the row that <code>GetListRowAtPoint</code> returns for the position of the SDL event passed to it (parameter <code>e</code>, an <code>SDL_Event*</code>), looks that row up in the Lua table <code>list&lt;address&gt;</code> (see the row <code>list<i>&lt;address&gt;</i></code> of this table) and, if the row exists, stores its number in <code>selected</code>; it then sets the variable to that row number, or to 0 if the row does not exist.
+            <b>Slider</b> (<code>position</code>, a Lua expression that can be assigned to, normally a variable name): <code>drawItem</code> and <code>setSlider</code> evaluate <code>return <i>position</i></code> and read the result with <code>lua_tonumberx</code>; if <code>setSlider</code> computes a different position <i>n</i> (an integer computed from the point passed to it, parameter <code>p</code> of type <code>SDL_Point</code>, and the area of the slider), it runs <code><i>position</i> = <i>n</i></code> and then the item's <code>action</code> (<code>uiItem.action</code>).
+            <b>Toggle</b> (<code>toggle</code>, a global of a <code>button</code>): <code>drawItem</code> reads it with <code>lua_tonumberx</code> and compares it with 0; <code>pushButton</code> reads it with <code>lua_tonumberx</code> and stores 1 if the value was 0 and 0 otherwise.</td></tr>
         </tbody>
       </table>
       <br />
@@ -60,63 +66,75 @@ title: "MENU Lua interface"
       <br />
       <table border="1" width="98%">
         <colgroup>
-          <col width="34%" />
-          <col width="14%" />
+          <col width="30%" />
           <col width="*" />
         </colgroup>
         <thead>
           <tr>
-            <th>Call</th>
-            <th>Returns</th>
-            <th>Description</th>
+            <th>Page</th>
+            <th>Contents</th>
           </tr>
         </thead>
         <tbody>
-          <tr><th colspan="3">Menu stack</th></tr>
-          <tr><td><code>Infinity_PushMenu(name, panel, state)</code></td><td>&ndash;</td><td>Pushes the menu onto the menu stack. It also reads the menu's <code>modal</code> value to adjust the mouse cursor, and saves the world view position. &dagger;</td></tr>
-          <tr><td><code>Infinity_PopMenu()</code><br /><code>Infinity_PopMenu(name, panel, state)</code></td><td>&ndash;</td><td>With no arguments, closes the top menu. With a name, closes that menu if it is on the stack. Before closing, it runs the <code>actionexit</code> code of the item under the mouse if that item belongs to the menu.</td></tr>
-          <tr><td><code>Infinity_TransitionMenu(name, panel, state)</code></td><td>&ndash;</td><td>When a menu is open, records a transition from the top menu to the named menu. When the stack is empty, pushes the named menu. &dagger;</td></tr>
-          <tr><td><code>Infinity_IsMenuOnStack(name)</code></td><td><code>1</code> or <code>nil</code></td><td>Whether the named menu is currently on the stack.</td></tr>
-          <tr><td><code>Infinity_GetCurrentScreenName()</code></td><td>string</td><td>Name of the top menu, or <code>""</code> if the stack is empty.</td></tr>
-          <tr><td><code>Infinity_SetBackground(name)</code><br /><code>Infinity_SetBackground(nil)</code></td><td>&ndash;</td><td>Makes the menu (with panel 0 and state 0) the background menu. The old background menu receives a close event and the new one an open event. With an explicit <code>nil</code>, clears the background menu without any events.</td></tr>
-          <tr><td><code>Infinity_SetOverlay(name)</code><br /><code>Infinity_SetOverlay(nil)</code></td><td>&ndash;</td><td>Does the same as <code>Infinity_SetBackground</code>, for the overlay menu.</td></tr>
-          <tr><td><code>Infinity_SetLanguage(language, subtitles)</code></td><td>&ndash;</td><td>Writes the language and subtitle options to the INI. It then switches the game language, reloads the dialog files, runs the Lua resource <code>L_<i>language</i></code> and translates all menus again from their original strings. 2.7.3.0 also writes the font-zoom option.</td></tr>
-
-          <tr><th colspan="3">Menu geometry</th></tr>
-          <tr><td><code>Infinity_GetMenuArea(name)</code></td><td><i>x, y, w, h</i></td><td>The menu's <code>offset</code> (<i>x, y</i>) and <code>size</code> (<i>w, h</i>), for the menu with panel 0 and state 0.</td></tr>
-          <tr><td><code>Infinity_GetOffset(name)</code></td><td><i>x, y</i></td><td>The menu's <code>offset</code> (panel 0, state 0).</td></tr>
-          <tr><td><code>Infinity_SetOffset(name, x, y)</code></td><td>&ndash;</td><td>Sets the menu's <code>offset</code>. A <code>nil</code> argument leaves that coordinate unchanged.</td></tr>
-          <tr><td><code>Infinity_GetMousePosition()</code></td><td><i>x, y</i></td><td>Mouse position converted to user-interface coordinates for the top menu. &dagger;</td></tr>
-
-          <tr><th colspan="3">Items by name</th></tr>
-          <tr><td><code>Infinity_FindUIItemByName(name)</code></td><td><i>item</i></td><td>The item named in <code>nameToItem</code>. If there is none, it returns a <em>null</em> light userdata, not <code>nil</code>.</td></tr>
-          <tr><td><code>Infinity_GetArea(name)</code></td><td><i>x, y, w, h</i></td><td>The item's <code>area</code>.</td></tr>
-          <tr><td><code>Infinity_SetArea(name, x, y, w, h)</code></td><td>&ndash;</td><td>Sets the item's <code>area</code>. A <code>nil</code> argument leaves that value unchanged.</td></tr>
-          <tr><td><code>Infinity_ScaleToText(name)</code></td><td>&ndash;</td><td>Sets the item's height to the height of its text at its current width.</td></tr>
-          <tr><td><code>Infinity_SetScrollTop(name, top)</code></td><td>&ndash;</td><td>Scrolls the item's content to <i>top</i>, clamped to the content height.</td></tr>
-          <tr><td><code>Infinity_GetListHeight(name)</code></td><td>number</td><td>Total height of the list's rows. To compute it, the function evaluates the list's <code>table</code> and sets <code>rowNumber</code>/<code>rowSelected</code> for each row.</td></tr>
-          <tr><td><code>Infinity_FocusTextEdit(name)</code></td><td>&ndash;</td><td>Starts text input in the named <code>edit</code> item, which must have a <code>var</code>. If no such item exists, it ends the current text input. &dagger;</td></tr>
-          <tr><td><code>Infinity_PlayMovie(movie, name)</code></td><td>&ndash;</td><td>Loads the WBM resource <i>movie</i> into the named <code>movie</code> item, replacing the previous movie. The item's <code>loop</code> flag decides whether the movie loops.</td></tr>
-          <tr><td><code>Infinity_StopMovie(name)</code></td><td>&ndash;</td><td>Releases the movie of the named item.</td></tr>
-          <tr><td><code>Infinity_StartItemCapture(name)</code></td><td>&ndash;</td><td>Starts mouse capture for the named item, as if it had been clicked. &dagger;</td></tr>
-          <tr><td><code>Infinity_StopItemCapture()</code></td><td>&ndash;</td><td>Ends any mouse capture.</td></tr>
-
-          <tr><th colspan="3">Template instances</th></tr>
-          <tr><td><code>Infinity_InstanceAnimation(template, unused, x, y, w, h, list, row)</code></td><td>&ndash;</td><td>Creates a copy of the item nested in the named <code>template</code> and appends it to the template's menu. The copy gets these values: the instance number from the global <code>currentAnimationID</code>; position <i>x, y</i>; size <i>w, h</i> (unless both are 0); and the template's name as its template name. If <i>list</i> names a list item, the position is made relative to that list, and for lists with a row height or row width it is moved to row <i>row</i> (rows count from 1, and &minus;1 selects the list's selected row). The arguments are read from the top of the Lua stack downwards, so all eight must be passed. The second one is read but not used.</td></tr>
-          <tr><td><code>Infinity_DestroyAnimation(template, id)</code></td><td>&ndash;</td><td>Removes and frees every item of the template's menu whose template name is <i>template</i> (compared case-sensitively) and whose instance number is <i>id</i>.</td></tr>
-
-          <tr><th colspan="3">Items by handle and search</th></tr>
-          <tr><td><code>Infinity_GetMenuItemByName(name)</code></td><td><i>item</i> or <code>nil</code></td><td>Searches the items of the menus on the stack for one with this <code>name</code> (case-insensitive).</td></tr>
-          <tr><td><code>Infinity_FindItemWithBam(bam, sequence)</code></td><td><i>item</i> or <code>nil</code></td><td>Searches the menus on the stack for an item whose <code>bam</code> (or slot <code>icon</code>) is <i>bam</i>, compared case-insensitively. If <i>sequence</i> is given, the item's BAM <code>sequence</code> must match it as well.</td></tr>
-          <tr><td><code>Infinity_FindItemWithText(text)</code></td><td><i>item</i> or <code>nil</code></td><td>Searches the menus on the stack for an item whose text, either a string or a dialog.tlk string reference, equals <i>text</i>.</td></tr>
-          <tr><td><code>Infinity_IsItemEnabled(item)</code></td><td>boolean</td><td>Returns the item's <code>clickable</code> value. Despite the function's name, it does <em>not</em> evaluate the item's <code>enabled</code> expression.</td></tr>
-          <tr><td><code>Infinity_ClickItem(item)</code></td><td>&ndash;</td><td>Simulates a mouse click on the item by posting input events at a point inside its area.</td></tr>
-          <tr><td><code>Infinity_EnterEdit(name, text)</code></td><td>&ndash;</td><td>Finds the named item in the top menu and assigns <i>text</i> to the global variable named by its <code>var</code>.</td></tr>
-          <tr><td><code>Infinity_ScrollLists(amount)</code></td><td>&ndash;</td><td>Scrolls the lists of the top menu. &dagger;</td></tr>
-          <tr><td><code>Infinity_SelectListItem(name, text, n)</code></td><td>&ndash;</td><td>Simulates a click on a row of a list in the top menu, chosen by text or by number. &dagger;</td></tr>
-          <tr><td><code>Infinity_SelectDialogueOption(n)</code></td><td>&ndash;</td><td>Simulates a click on dialogue option <i>n</i> in the <code>WORLD_DIALOG</code> menu. &dagger;</td></tr>
+          <tr><td><a href="menu_lua_stack.htm">Menu stack and geometry</a></td><td>Functions that open, close and move menus.</td></tr>
+          <tr><td><a href="menu_lua_items.htm">Items</a></td><td>Functions that look up, create, change and operate on menu items.</td></tr>
         </tbody>
       </table>
     </div>
+    <br />
+
+    <div class="fileHeader"><a name="menulua_Index">Function index</a></div>
+    <div class="indent1">
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="40%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Group</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_ClickItem"><code>Infinity_ClickItem</code></a></td><td>Items by handle and search</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_DestroyAnimation"><code>Infinity_DestroyAnimation</code></a></td><td>Template instances</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_EnterEdit"><code>Infinity_EnterEdit</code></a></td><td>Items by handle and search</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_FindItemWithBam"><code>Infinity_FindItemWithBam</code></a></td><td>Items by handle and search</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_FindItemWithText"><code>Infinity_FindItemWithText</code></a></td><td>Items by handle and search</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_FindUIItemByName"><code>Infinity_FindUIItemByName</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_FocusTextEdit"><code>Infinity_FocusTextEdit</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_GetArea"><code>Infinity_GetArea</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_GetCurrentScreenName"><code>Infinity_GetCurrentScreenName</code></a></td><td>Menu stack</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_GetListHeight"><code>Infinity_GetListHeight</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_GetMenuArea"><code>Infinity_GetMenuArea</code></a></td><td>Menu geometry</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_GetMenuItemByName"><code>Infinity_GetMenuItemByName</code></a></td><td>Items by handle and search</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_GetMousePosition"><code>Infinity_GetMousePosition</code></a></td><td>Menu geometry</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_GetOffset"><code>Infinity_GetOffset</code></a></td><td>Menu geometry</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_InstanceAnimation"><code>Infinity_InstanceAnimation</code></a></td><td>Template instances</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_IsItemEnabled"><code>Infinity_IsItemEnabled</code></a></td><td>Items by handle and search</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_IsMenuOnStack"><code>Infinity_IsMenuOnStack</code></a></td><td>Menu stack</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_PlayMovie"><code>Infinity_PlayMovie</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_PopMenu"><code>Infinity_PopMenu</code></a></td><td>Menu stack</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_PushMenu"><code>Infinity_PushMenu</code></a></td><td>Menu stack</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_ScaleToText"><code>Infinity_ScaleToText</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_ScrollLists"><code>Infinity_ScrollLists</code></a></td><td>Items by handle and search</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_SelectDialogueOption"><code>Infinity_SelectDialogueOption</code></a></td><td>Items by handle and search</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_SelectListItem"><code>Infinity_SelectListItem</code></a></td><td>Items by handle and search</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_SetArea"><code>Infinity_SetArea</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_SetBackground"><code>Infinity_SetBackground</code></a></td><td>Menu stack</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_SetLanguage"><code>Infinity_SetLanguage</code></a></td><td>Menu stack</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_SetOffset"><code>Infinity_SetOffset</code></a></td><td>Menu geometry</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_SetOverlay"><code>Infinity_SetOverlay</code></a></td><td>Menu stack</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_SetScrollTop"><code>Infinity_SetScrollTop</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_StartItemCapture"><code>Infinity_StartItemCapture</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_StopItemCapture"><code>Infinity_StopItemCapture</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_items.htm#menulua_fn_Infinity_StopMovie"><code>Infinity_StopMovie</code></a></td><td>Items by name</td></tr>
+          <tr><td><a href="menu_lua_stack.htm#menulua_fn_Infinity_TransitionMenu"><code>Infinity_TransitionMenu</code></a></td><td>Menu stack</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
   </div>
 </div>

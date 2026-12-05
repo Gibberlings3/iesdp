@@ -1,0 +1,89 @@
+---
+title: "Engine Lua globals: multiplayer tables"
+---
+    <div class="title_main">Engine Lua globals: multiplayer tables</div>
+
+    <br />
+    <div class="fileHeader">Applies to:</div>
+    <div class="indent1">BGEE, BG2EE, IWDEE (patch 2.0 and later)</div>
+    <br />
+
+    <div class="fileHeader">General Description</div>
+    <div class="indent1">
+      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Tables used by the multiplayer party and connection screens. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. The function that sets each table is named under its description. Where the text says that every listed field is a <code>lua_setfield</code> key, the keys were compared with the <code>lua_setfield</code> calls of the functions that access the table (and of the functions those call directly) in each of the six builds. For the other tables the field lists were not compared: either the keys are numeric or computed (no field names to compare), or some keys are set by functions further down the call chain; those lists are as in the earlier versions of this page. Only the key names were compared, not the Lua types. What the screens do with the tables was not traced.
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="luag_Tables_multiplayer">Data tables</a></div>
+    <div class="indent1">
+      These tables are created or filled by engine code. Each structure lists the keys the engine writes and the Lua type it stores. <code>[n]</code> stands for a numeric index (lists start at 1), <code>[string]</code> for a key the engine builds at run time (for example an equipment slot name). A table written by &ldquo;assigned by&rdquo; functions is replaced as a whole; the others are created by the game's Lua and only filled by the engine. Fields called <code>strRef</code>, <code>name</code>, <code>desc</code>, <code>description</code> and <code>helpStrRef</code> that hold numbers are string references into dialog.tlk.<br />
+      <br />
+      <a name="luag_t_multiplayer"><b>multiplayer</b></a> &ndash; Table; the fields are listed below. Every field listed is a <code>lua_setfield</code> key in the functions that access the global or in the functions they call directly, in each of the six builds.<br />
+      Filled by: <code>CScreenMultiPlayer::UpdateLuaTables</code>.<br />
+<pre>
+multiplayer
+  allowreformparty: boolean
+  character: table
+    [n]: table
+      controlled: string
+      controlledclickable: boolean
+      name: string
+      nameclickable: boolean
+      portrait: string
+      portraitclickable: boolean
+      ready: boolean
+      readyclickable: boolean
+  donebuttonclickable: boolean
+  importsetting: number
+  listentojoin: boolean
+  modifybuttonclickable: boolean
+  player: table
+    [n]: table
+      name: string
+      permissions: table
+        [n]: boolean
+</pre>
+      <a name="luag_t_connection"><b>connection</b></a> &ndash; Table; the fields are listed below. Every field listed is a <code>lua_setfield</code> key in the functions that access the global or in the functions they call directly, in each of the six builds.<br />
+      Filled by: <code>CScreenConnection::UpdateLuaTables</code>.<br />
+<pre>
+connection
+  currentPlayers: table
+    [n]: table
+      name: string
+</pre>
+      <a name="luag_t_partyImport"><b>partyImport</b></a> &ndash; Table; the fields are listed below. Every field listed is a <code>lua_setfield</code> key in the functions that access the global or in the functions they call directly, in each of the six builds.<br />
+      Filled by: <code>CScreenCreateParty::UpdateLuaTables</code>.<br />
+<pre>
+partyImport
+  character: table
+    [n]: table
+      createdelete: string
+      name: string
+      portrait: string
+  playbuttonclickable: boolean
+</pre>
+      <a name="luag_t_mp_sessions"><b>mp_sessions</b></a> &ndash; Array of tables; the fields of an element are listed below.<br />
+      Assigned by: <code>DPWrapper::Close</code>, <code>DPWrapper::CloseSession</code>. Also read with <code>lua_getglobal</code> by <code>DPWrapper::HandlePacket</code>.<br />
+      Filled by: <code>?0DPProviderEnet</code>.<br />
+<pre>
+mp_sessions
+  [n]: table
+    flags: table or number
+    name: string
+    players: number
+    type: number
+    updated_at: number
+    version: string
+</pre>
+      <a name="luag_t_mp_sessions_jid"><b>mp_sessions_jid</b></a> &ndash; Table; the fields are listed below.<br />
+      Assigned by: <code>DPWrapper::Close</code>, <code>DPWrapper::CloseSession</code>.<br />
+      Filled by: <code>DPProviderJingle::AddRoom</code>.<br />
+<pre>
+mp_sessions_jid
+  [string]: table or number
+</pre>
+    </div>
+    <br />
+
+  </div>
+</div>

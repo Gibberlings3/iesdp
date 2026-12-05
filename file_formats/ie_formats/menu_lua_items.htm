@@ -1,0 +1,771 @@
+---
+title: "MENU Lua interface: items"
+---
+    <div class="title_main">MENU Lua interface: items</div>
+
+    <br />
+    <div class="fileHeader">Applies to:</div>
+    <div class="indent1">BGEE, BG2EE, IWDEE (patch 2.0 and later)</div>
+    <br />
+
+    <div class="fileHeader">General Description</div>
+    <div class="indent1">
+      This page belongs to the <a href="menu_lua.htm">MENU Lua interface</a> reference. Functions that look up, create, change and operate on menu items. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. Clauses marked &dagger; were not traced; the text says which.
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="menulua_Group_Items_by_name">Items by name</a></div>
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_FindUIItemByName"></a>
+      <b><code>Infinity_FindUIItemByName(name: string) &rarr; light userdata</code></b><br />
+      <br />
+      The item named in <code>nameToItem</code>. If there is none, it returns a <em>null</em> light userdata, not <code>nil</code>.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the item.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>light userdata</td><td>The item handle.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_GetArea"></a>
+      <b><code>Infinity_GetArea(name: string) &rarr; number, number, number, number</code></b><br />
+      <br />
+      The item's <code>area</code>.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the item.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>number</td><td><i>x</i></td></tr>
+          <tr><td>number</td><td><i>y</i></td></tr>
+          <tr><td>number</td><td><i>w</i></td></tr>
+          <tr><td>number</td><td><i>h</i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_SetArea"></a>
+      <b><code>Infinity_SetArea(name: string, x: number or nil, y: number or nil, w: number or nil, h: number or nil)</code></b><br />
+      <br />
+      Sets the item's <code>area</code>. A <code>nil</code> argument leaves that value unchanged.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the item.</td></tr>
+          <tr><td><code>x</code></td><td>number or nil</td><td>New value; <code>nil</code> leaves it unchanged.</td></tr>
+          <tr><td><code>y</code></td><td>number or nil</td><td>New value; <code>nil</code> leaves it unchanged.</td></tr>
+          <tr><td><code>w</code></td><td>number or nil</td><td>New value; <code>nil</code> leaves it unchanged.</td></tr>
+          <tr><td><code>h</code></td><td>number or nil</td><td>New value; <code>nil</code> leaves it unchanged.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_ScaleToText"></a>
+      <b><code>Infinity_ScaleToText(name: string)</code></b><br />
+      <br />
+      Sets the item's height to the height of its text at its current width.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the item.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_SetScrollTop"></a>
+      <b><code>Infinity_SetScrollTop(name: string, top: number)</code></b><br />
+      <br />
+      Scrolls the item's content to <i>top</i>, clamped to the content height.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the item.</td></tr>
+          <tr><td><code>top</code></td><td>number</td><td>New scroll position.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_GetListHeight"></a>
+      <b><code>Infinity_GetListHeight(name: string) &rarr; number</code></b><br />
+      <br />
+      Total height of the list's rows. To compute it, the function evaluates the list's <code>table</code> and sets <code>rowNumber</code>/<code>rowSelected</code> for each row.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the list item.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>number</td><td>Total height of the list's rows.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_FocusTextEdit"></a>
+      <b><code>Infinity_FocusTextEdit(name: string)</code></b><br />
+      <br />
+      Looks up the named item. If it exists and its <code>edit</code> <code>var</code> is set, the function starts text input for it (<code>startEditCapture</code>). Otherwise it ends the current text input (<code>stopEditCapture</code>), but only if the item that currently holds the input capture (the item recorded by <code>startItemCapture</code>, <code>startEditCapture</code> and the other capture functions) is an <code>edit</code> item (type <code>ITEM_EDIT</code>, value 4).<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the <code>edit</code> item.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_PlayMovie"></a>
+      <b><code>Infinity_PlayMovie(movie: string, name: string)</code></b><br />
+      <br />
+      Loads the WBM resource <i>movie</i> into the named <code>movie</code> item, replacing the previous movie. The item's <code>loop</code> flag decides whether the movie loops.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>movie</code></td><td>string</td><td>Resource name of the WBM movie.</td></tr>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the <code>movie</code> item.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_StopMovie"></a>
+      <b><code>Infinity_StopMovie(name: string)</code></b><br />
+      <br />
+      Releases the movie of the named item.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the <code>movie</code> item.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_StartItemCapture"></a>
+      <b><code>Infinity_StartItemCapture(name: string)</code></b><br />
+      <br />
+      Looks up the named item and, if it exists, calls the engine function <code>startItemCapture</code> for it, which the menu event handler <code>eventMenu</code> also calls. The arguments are an SDL event that is all zeros, the point (0, 0), the position of the item's <code>area</code>, and the rectangle 0, 0, screen width, screen height.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the item.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_StopItemCapture"></a>
+      <b><code>Infinity_StopItemCapture()</code></b><br />
+      <br />
+      Ends any mouse capture.<br />
+      <br />
+      <i>Parameters:</i> none.<br />
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="menulua_Group_Template_instances">Template instances</a></div>
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_InstanceAnimation"></a>
+      <b><code>Infinity_InstanceAnimation(template: string, unused: string, x: number, y: number, w: number, h: number, list: string, row: number)</code></b><br />
+      <br />
+      Creates a copy of the item nested in the named <code>template</code> and appends it to the template's menu. The copy gets these values: the instance number from the global <code>currentAnimationID</code>; position <i>x, y</i>; size <i>w, h</i> (unless both are 0); and the template's name as its template name. If <i>list</i> names a list item, the position is made relative to that list, and for lists with a row height or row width it is moved to row <i>row</i> (rows count from 1, and &minus;1 selects the list's selected row). The arguments are read from the top of the Lua stack downwards, so all eight must be passed. The second one is read but not used.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>template</code></td><td>string</td><td>Name of the <code>template</code>.</td></tr>
+          <tr><td><code>unused</code></td><td>string</td><td>Read as a string and discarded.</td></tr>
+          <tr><td><code>x</code></td><td>number</td><td>Position x of the new item.</td></tr>
+          <tr><td><code>y</code></td><td>number</td><td>Position y of the new item.</td></tr>
+          <tr><td><code>w</code></td><td>number</td><td>Width of the new item.</td></tr>
+          <tr><td><code>h</code></td><td>number</td><td>Height of the new item.</td></tr>
+          <tr><td><code>list</code></td><td>string</td><td>Name of a <code>list</code> item that the position is made relative to.</td></tr>
+          <tr><td><code>row</code></td><td>number</td><td>Row number, counted from 1. &minus;1 selects the list's selected row.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_DestroyAnimation"></a>
+      <b><code>Infinity_DestroyAnimation(template: string, id: number)</code></b><br />
+      <br />
+      Removes and frees every item of the template's menu whose template name is <i>template</i> (compared case-sensitively) and whose instance number is <i>id</i>.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>template</code></td><td>string</td><td>Template name.</td></tr>
+          <tr><td><code>id</code></td><td>number</td><td>Instance number.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="menulua_Group_Items_by_handle_and_search">Items by handle and search</a></div>
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_GetMenuItemByName"></a>
+      <b><code>Infinity_GetMenuItemByName(name: string) &rarr; light userdata or nil</code></b><br />
+      <br />
+      Searches the items of the menus on the stack for one with this <code>name</code> (case-insensitive).<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the item.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>light userdata or nil</td><td>The item handle, or <code>nil</code> if none is found.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_FindItemWithBam"></a>
+      <b><code>Infinity_FindItemWithBam(bam: string, sequence: number) &rarr; light userdata or nil</code></b><br />
+      <br />
+      Searches the menus on the stack for an item whose <code>bam</code> (or slot <code>icon</code>) is <i>bam</i>, compared case-insensitively. If <i>sequence</i> is given, the item's BAM <code>sequence</code> must match it as well.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>bam</code></td><td>string</td><td>BAM resource name.</td></tr>
+          <tr><td><code>sequence</code></td><td>number</td><td>Optional BAM sequence number.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>light userdata or nil</td><td>The item handle, or <code>nil</code> if none is found.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_FindItemWithText"></a>
+      <b><code>Infinity_FindItemWithText(text: string) &rarr; light userdata or nil</code></b><br />
+      <br />
+      Searches the menus on the stack for an item whose text, either a string or a dialog.tlk string reference, equals <i>text</i>.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>text</code></td><td>string</td><td>Text to search for.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>light userdata or nil</td><td>The item handle, or <code>nil</code> if none is found.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_IsItemEnabled"></a>
+      <b><code>Infinity_IsItemEnabled(item: light userdata) &rarr; boolean</code></b><br />
+      <br />
+      Returns the item's <code>clickable</code> value. Despite the function's name, it does <em>not</em> evaluate the item's <code>enabled</code> expression.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>item</code></td><td>light userdata</td><td>Item handle.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>boolean</td><td>The item's <code>clickable</code> value.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_ClickItem"></a>
+      <b><code>Infinity_ClickItem(item: light userdata)</code></b><br />
+      <br />
+      Simulates a mouse click on the item by posting input events at a point inside its area.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>item</code></td><td>light userdata</td><td>Item handle.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_EnterEdit"></a>
+      <b><code>Infinity_EnterEdit(name: string, text: string)</code></b><br />
+      <br />
+      Finds the named item in the top menu and assigns <i>text</i> to the global variable named by its <code>var</code>.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the item in the top menu.</td></tr>
+          <tr><td><code>text</code></td><td>string</td><td>Text to assign.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_ScrollLists"></a>
+      <b><code>Infinity_ScrollLists(amount: number)</code></b><br />
+      <br />
+      Goes through the menus on the stack from the top menu down, and changes the scroll position of every item whose <code>list</code> has <code>columns</code>. The change is <i>amount</i>, truncated to an integer, &times; 60; if the scroll bar's <code>clunkyScroll</code> is not 0, it is first rounded towards zero to a multiple of <code>clunkyScroll</code>, but is at least one step. The new <code>scrollbar</code> <code>top</code> is limited to the range from the item's height minus its <code>contentHeight</code> up to 0. If <code>clunkyScroll</code> is not 0 and <code>top</code> is not at the lower limit, <code>top</code> is then reduced by its remainder modulo <code>clunkyScroll</code>.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>amount</code></td><td>number</td><td>Scroll amount.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_SelectListItem"></a>
+      <b><code>Infinity_SelectListItem(text: string, bam: string, sequence: number)</code></b><br />
+      <br />
+      Simulates a left mouse click on a list. The function goes through the menus on the stack from the top menu down. For each list (an item whose <code>list</code> has <code>columns</code>) it evaluates the <code>table</code> expression like <code>Infinity_GetListHeight</code> does, setting <code>rowNumber</code> and <code>rowSelected</code>. It looks in the list's <code>columns</code> for an item whose <code>text</code> equals the first argument, compared case-insensitively (the text is a string or a dialog.tlk string reference; the argument <code>" "</code>, one space, also matches). The second argument, if given, must equal the <code>bam</code> resource name of an item of the row (case-insensitive), and the third argument, if given, the <code>sequence</code> of that BAM; the default &minus;1 matches any sequence. <code>rowNumber</code> and <code>rowSelected</code> are set before the item texts of a row are read, so a text that is a Lua expression is evaluated for that row. The first item whose text matches (columns in order, then the items of a column in order) fixes the match. The click position is then taken from the columns of the same row, starting with the first column: with no second argument, the first column that has any item receives the click; otherwise the first column that has an item whose <code>bam</code> resource name and <code>sequence</code> match (see the parameters). If no column of that row qualifies, the following rows are examined with the same match. The click is on the centre of that column's cell in the row: the cell starts at the position of the list area inside the menu (the menu's <code>ha</code>/<code>va</code> alignment applied; the menu offset set by <code>Infinity_SetOffset</code> is not added), plus the widths of the columns before it, and plus the scrollbar's <code>top</code> and the heights of the rows before it. A column is as wide as its <code>width</code> percent of (list area width &minus; 1) (or <code>rowwidth</code> if that is not 0) and a row as high as <code>rowheight</code> (or the highest item text if <code>dynamicHeight</code> is set). The position is converted with <code>CVidMode::uiToScreen</code> and the SDL events mouse button down and mouse button up (left button, button 1) are posted for it with <code>SDL_PushEvent</code>. If no item in any row matches the first argument, nothing is posted. The position that is posted when an item matches the first argument but no column qualifies was not traced. &dagger;<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>text</code></td><td>string</td><td>Text of an item in the list's <code>columns</code>, compared case-insensitively; <code>" "</code> also matches.</td></tr>
+          <tr><td><code>bam</code></td><td>string</td><td>Optional; read only if the call has at least 2 arguments. BAM resource name of an item of the row.</td></tr>
+          <tr><td><code>sequence</code></td><td>number</td><td>Optional; read only if the call has 3 arguments. &minus;1 if omitted, which matches any sequence.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_SelectDialogueOption"></a>
+      <b><code>Infinity_SelectDialogueOption(n: number)</code></b><br />
+      <br />
+      Simulates a left mouse click on a row of a list in the <code>WORLD_DIALOG</code> menu (panel 0, state 0). The function evaluates the list's <code>table</code> expression like <code>Infinity_GetListHeight</code> does, setting <code>rowNumber</code> and <code>rowSelected</code>, and then posts the SDL events mouse button down and mouse button up (left button) at the position of a row. The lists of the menu are visited in item order (only items whose <code>list</code> has <code>columns</code>). One counter, starting at 1 for the first row of the first such list and not reset between lists, numbers the rows in the order in which the table is iterated; it is also the value given to <code>rowSelected</code>. The row whose number equals <i>n</i> receives the click: the centre of the cell of the first column that has an item, computed as for <code>Infinity_SelectListItem</code>, except that the menu offset set by <code>Infinity_SetOffset</code> is added to the position. The position is converted with <code>CVidMode::uiToScreen</code> and the SDL events mouse button down and mouse button up (left button, button 1) are posted with <code>SDL_PushEvent</code>. If no row has the number <i>n</i>, nothing is posted. The menu <code>WORLD_DIALOG</code> must exist; the function does not test the result of the lookup.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>n</code></td><td>number</td><td>Number of the row to click, counted from 1 across all lists of the menu (see above). The value is truncated to an integer.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+  </div>
+</div>

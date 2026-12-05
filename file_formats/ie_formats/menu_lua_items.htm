@@ -247,7 +247,7 @@ title: "MENU Lua interface: items"
       <a name="menulua_fn_Infinity_FocusTextEdit"></a>
       <b><code>Infinity_FocusTextEdit(name: string)</code></b><br />
       <br />
-      Looks up the named item. If it exists and its <code>edit</code> <code>var</code> is set, the function starts text input for it (<code>startEditCapture</code>). Otherwise it ends the current text input (<code>stopEditCapture</code>), but only when the engine's input capture state has the value 4, which was not traced further. &dagger;<br />
+      Looks up the named item. If it exists and its <code>edit</code> <code>var</code> is set, the function starts text input for it (<code>startEditCapture</code>). Otherwise it ends the current text input (<code>stopEditCapture</code>), but only if the item stored as the current text input item is an <code>edit</code> item (type <code>ITEM_EDIT</code>, value 4).<br />
       <br />
       <i>Parameters</i>
       <table border="1" width="98%">
@@ -335,7 +335,7 @@ title: "MENU Lua interface: items"
       <a name="menulua_fn_Infinity_StartItemCapture"></a>
       <b><code>Infinity_StartItemCapture(name: string)</code></b><br />
       <br />
-      Starts mouse capture for the named item, as if it had been clicked. &dagger;<br />
+      Looks up the named item and, if it exists, calls the engine function <code>startItemCapture</code> for it, which the menu event handler <code>eventMenu</code> also calls. The arguments are an SDL event that is all zeros, the point (0, 0), the position of the item's <code>area</code>, and the rectangle 0, 0, screen width, screen height.<br />
       <br />
       <i>Parameters</i>
       <table border="1" width="98%">
@@ -682,7 +682,7 @@ title: "MENU Lua interface: items"
       <a name="menulua_fn_Infinity_ScrollLists"></a>
       <b><code>Infinity_ScrollLists(amount: number)</code></b><br />
       <br />
-      Scrolls the lists of the top menu. &dagger;<br />
+      Goes through the menus on the stack from the top menu down, and changes the scroll position of every item whose <code>list</code> has <code>columns</code>. The change is <i>amount</i> &times; 60; if the scroll bar's <code>clunkyScroll</code> is not 0, it is first rounded towards zero to a multiple of <code>clunkyScroll</code>, but is at least one step. The new <code>scrollbar</code> <code>top</code> is limited to the range from the item's height minus its <code>contentHeight</code> up to 0. If <code>clunkyScroll</code> is not 0 and <code>top</code> is not at the lower limit, <code>top</code> is then reduced by its remainder modulo <code>clunkyScroll</code>.<br />
       <br />
       <i>Parameters</i>
       <table border="1" width="98%">
@@ -709,9 +709,9 @@ title: "MENU Lua interface: items"
 
     <div class="indent1">
       <a name="menulua_fn_Infinity_SelectListItem"></a>
-      <b><code>Infinity_SelectListItem(name: string, text: string, n: number)</code></b><br />
+      <b><code>Infinity_SelectListItem(name: string, bam: string, sequence: number)</code></b><br />
       <br />
-      Simulates a click on a row of a list in the top menu, chosen by text or by number. &dagger;<br />
+      Simulates a left mouse click on a row of a list. The function goes through the menus on the stack from the top menu down. For each list (an item whose <code>list</code> has <code>columns</code>) it evaluates the <code>table</code> expression like <code>Infinity_GetListHeight</code> does, setting <code>rowNumber</code> and <code>rowSelected</code>. The first argument is compared case-insensitively with a text of the list; the exact rule was not traced. &dagger; The second argument, if given, must equal the <code>bam</code> resource name of an item of the row (case-insensitive), and the third argument, if given, the <code>sequence</code> of that BAM; the default &minus;1 matches any sequence. It then posts the SDL events mouse button down and mouse button up (left button) at the position of the row.<br />
       <br />
       <i>Parameters</i>
       <table border="1" width="98%">
@@ -728,9 +728,9 @@ title: "MENU Lua interface: items"
           </tr>
         </thead>
         <tbody>
-          <tr><td><code>name</code></td><td>string</td><td>Name of the list item.</td></tr>
-          <tr><td><code>text</code></td><td>string</td><td>Text of the row to select, if the row is chosen by text. &dagger;</td></tr>
-          <tr><td><code>n</code></td><td>number</td><td>Number of the row to select, if the row is chosen by number. &dagger;</td></tr>
+          <tr><td><code>name</code></td><td>string</td><td>Compared case-insensitively with a text of the list. The exact rule was not traced. &dagger;</td></tr>
+          <tr><td><code>bam</code></td><td>string</td><td>Optional; read only if the call has at least 2 arguments. BAM resource name of an item of the row.</td></tr>
+          <tr><td><code>sequence</code></td><td>number</td><td>Optional; read only if the call has 3 arguments. &minus;1 if omitted, which matches any sequence.</td></tr>
         </tbody>
       </table>
       <br />
@@ -742,7 +742,7 @@ title: "MENU Lua interface: items"
       <a name="menulua_fn_Infinity_SelectDialogueOption"></a>
       <b><code>Infinity_SelectDialogueOption(n: number)</code></b><br />
       <br />
-      Simulates a click on dialogue option <i>n</i> in the <code>WORLD_DIALOG</code> menu. &dagger;<br />
+      Simulates a left mouse click on a row of a list in the <code>WORLD_DIALOG</code> menu (panel 0, state 0). The function evaluates the list's <code>table</code> expression like <code>Infinity_GetListHeight</code> does, setting <code>rowNumber</code> and <code>rowSelected</code>, and then posts the SDL events mouse button down and mouse button up (left button) at the position of a row. How <i>n</i> selects the row was not traced. &dagger;<br />
       <br />
       <i>Parameters</i>
       <table border="1" width="98%">
@@ -759,7 +759,7 @@ title: "MENU Lua interface: items"
           </tr>
         </thead>
         <tbody>
-          <tr><td><code>n</code></td><td>number</td><td>Number of the option.</td></tr>
+          <tr><td><code>n</code></td><td>number</td><td>How the number selects the row was not traced. &dagger;</td></tr>
         </tbody>
       </table>
       <br />

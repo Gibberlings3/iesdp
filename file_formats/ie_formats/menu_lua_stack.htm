@@ -91,7 +91,7 @@ title: "MENU Lua interface: menu stack and geometry"
       <a name="menulua_fn_Infinity_TransitionMenu"></a>
       <b><code>Infinity_TransitionMenu(name: string, panel: number, state: number)</code></b><br />
       <br />
-      Looks up the named menu and the top menu. If the named menu exists and a menu is open, the function stores the top menu, the named menu and a flag in engine variables; the code that carries out the transition was not traced. &dagger; If the named menu exists and the stack is empty, the named menu is pushed (<code>uiPush</code> with its name). If the named menu does not exist, the top menu, if there is one, is popped (<code>uiPop</code> with its name).<br />
+      Looks up the named menu and the top menu. If the named menu exists and a menu is open, the function stores the top menu, the named menu and the value 1 in engine variables. The engine's drawing function <code>drawTop</code> reads them: while the value is 1 it adds 75 to a counter on each call and draws a quad (<code>DrawQuad</code>); when the counter reaches 255, it pops the stored top menu and pushes the stored named menu (<code>uiPop</code> and <code>uiPush</code>, by name) and sets the value to 2; it clears the stored values once the counter is 0 or less. If the named menu exists and the stack is empty, the named menu is pushed (<code>uiPush</code> with its name). If the named menu does not exist, the top menu, if there is one, is popped (<code>uiPop</code> with its name).<br />
       <br />
       <i>Parameters</i>
       <table border="1" width="98%">

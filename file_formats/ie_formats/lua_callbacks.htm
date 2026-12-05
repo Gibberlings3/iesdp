@@ -18,6 +18,8 @@ title: "Engine Lua globals: functions the engine expects"
     <div class="indent1">
       The engine calls these global Lua functions but does not define them; the game's own Lua code (UI.MENU and the Lua resources it loads) has to. Arguments are listed in order with the Lua type the engine pushes; where several argument lists are shown, different call sites pass different types.<br />
       <br />
+      <b>Verification.</b> The <i>Arguments</i> and <i>Called by</i> columns were checked by scanning the whole code section of all six builds (BGEE, BG2EE and IWDEE, patches 2.6.6.0 and 2.7.3.0) for call sites that fetch the global with <code>lua_getglobal</code>, push arguments with the <code>lua_push*</code> functions and call it with <code>lua_pcallk</code>. For 37 of the 45 entries the pushed types and the calling engine functions are the same in every build that has the entry (<code>t</code> only exists in 2.6.6.0 and <code>getUiString</code> only in 2.7.3.0). The eight entries listed as <i>run as a Lua statement</i> are not called this way and were not checked by the scan. The descriptions marked &dagger; are still inferred from names.<br />
+      <br />
       <table border="1" width="98%">
         <colgroup>
           <col width="22%" />

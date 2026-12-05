@@ -14,39 +14,451 @@ title: "MENU Lua interface: menu stack and geometry"
     </div>
     <br />
 
-    <div class="fileHeader"><a name="menulua_Functions_stack">Functions</a></div>
+    <div class="fileHeader"><a name="menulua_Group_Menu_stack">Menu stack</a></div>
+
     <div class="indent1">
+      <a name="menulua_fn_Infinity_PushMenu"></a>
+      <b><code>Infinity_PushMenu(name: string, panel: number, state: number)</code></b><br />
+      <br />
+      Pushes the menu onto the menu stack. It also reads the menu's <code>modal</code> value to adjust the mouse cursor, and saves the world view position. &dagger;<br />
+      <br />
+      <i>Parameters</i>
       <table border="1" width="98%">
         <colgroup>
-          <col width="34%" />
-          <col width="14%" />
+          <col width="18%" />
+          <col width="18%" />
           <col width="*" />
         </colgroup>
         <thead>
           <tr>
-            <th>Call</th>
-            <th>Returns</th>
+            <th>Name</th>
+            <th>Lua type</th>
             <th>Description</th>
           </tr>
         </thead>
         <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the menu.</td></tr>
+          <tr><td><code>panel</code></td><td>number</td><td>Panel number. 0 if omitted.</td></tr>
+          <tr><td><code>state</code></td><td>number</td><td>State number. 0 if omitted.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_PopMenu"></a>
+      <b><code>Infinity_PopMenu()</code></b><br />
+      <b><code>Infinity_PopMenu(name: string, panel: number, state: number)</code></b><br />
+      <br />
+      With no arguments, closes the top menu. With a name, closes that menu if it is on the stack. Before closing, it runs the <code>actionexit</code> code of the item under the mouse if that item belongs to the menu.<br />
+      <br />
+      <i>Parameters (form 1):</i> none.<br />
+      <br />
+      <i>Parameters (form 2)</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><th colspan="3">Menu stack</th></tr>
-          <tr><td><code>Infinity_PushMenu(name, panel, state)</code></td><td>&ndash;</td><td>Pushes the menu onto the menu stack. It also reads the menu's <code>modal</code> value to adjust the mouse cursor, and saves the world view position. &dagger;</td></tr>
-          <tr><td><code>Infinity_PopMenu()</code><br /><code>Infinity_PopMenu(name, panel, state)</code></td><td>&ndash;</td><td>With no arguments, closes the top menu. With a name, closes that menu if it is on the stack. Before closing, it runs the <code>actionexit</code> code of the item under the mouse if that item belongs to the menu.</td></tr>
-          <tr><td><code>Infinity_TransitionMenu(name, panel, state)</code></td><td>&ndash;</td><td>When a menu is open, records a transition from the top menu to the named menu. When the stack is empty, pushes the named menu. &dagger;</td></tr>
-          <tr><td><code>Infinity_IsMenuOnStack(name)</code></td><td><code>1</code> or <code>nil</code></td><td>Whether the named menu is currently on the stack.</td></tr>
-          <tr><td><code>Infinity_GetCurrentScreenName()</code></td><td>string</td><td>Name of the top menu, or <code>""</code> if the stack is empty.</td></tr>
-          <tr><td><code>Infinity_SetBackground(name)</code><br /><code>Infinity_SetBackground(nil)</code></td><td>&ndash;</td><td>Makes the menu (with panel 0 and state 0) the background menu. The old background menu receives a close event and the new one an open event. With an explicit <code>nil</code>, clears the background menu without any events.</td></tr>
-          <tr><td><code>Infinity_SetOverlay(name)</code><br /><code>Infinity_SetOverlay(nil)</code></td><td>&ndash;</td><td>Does the same as <code>Infinity_SetBackground</code>, for the overlay menu.</td></tr>
-          <tr><td><code>Infinity_SetLanguage(language, subtitles)</code></td><td>&ndash;</td><td>Writes the language and subtitle options to the INI. It then switches the game language, reloads the dialog files, runs the Lua resource <code>L_<i>language</i></code> and translates all menus again from their original strings. 2.7.3.0 also writes the font-zoom option.</td></tr>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the menu.</td></tr>
+          <tr><td><code>panel</code></td><td>number</td><td>Panel number. 0 if omitted.</td></tr>
+          <tr><td><code>state</code></td><td>number</td><td>State number. 0 if omitted.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
 
-          <tr><th colspan="3">Menu geometry</th></tr>
-          <tr><td><code>Infinity_GetMenuArea(name)</code></td><td><i>x, y, w, h</i></td><td>The menu's <code>offset</code> (<i>x, y</i>) and <code>size</code> (<i>w, h</i>), for the menu with panel 0 and state 0.</td></tr>
-          <tr><td><code>Infinity_GetOffset(name)</code></td><td><i>x, y</i></td><td>The menu's <code>offset</code> (panel 0, state 0).</td></tr>
-          <tr><td><code>Infinity_SetOffset(name, x, y)</code></td><td>&ndash;</td><td>Sets the menu's <code>offset</code>. A <code>nil</code> argument leaves that coordinate unchanged.</td></tr>
-          <tr><td><code>Infinity_GetMousePosition()</code></td><td><i>x, y</i></td><td>Mouse position converted to user-interface coordinates for the top menu. &dagger;</td></tr>
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_TransitionMenu"></a>
+      <b><code>Infinity_TransitionMenu(name: string, panel: number, state: number)</code></b><br />
+      <br />
+      When a menu is open, records a transition from the top menu to the named menu. When the stack is empty, pushes the named menu. &dagger;<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the menu.</td></tr>
+          <tr><td><code>panel</code></td><td>number</td><td>Panel number. 0 if omitted.</td></tr>
+          <tr><td><code>state</code></td><td>number</td><td>State number. 0 if omitted.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
 
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_IsMenuOnStack"></a>
+      <b><code>Infinity_IsMenuOnStack(name: string) &rarr; number or nil</code></b><br />
+      <br />
+      Whether the named menu is currently on the stack.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the menu.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>number or nil</td><td>The number <code>1</code> if the menu is on the stack, <code>nil</code> if it is not.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_GetCurrentScreenName"></a>
+      <b><code>Infinity_GetCurrentScreenName() &rarr; string</code></b><br />
+      <br />
+      Name of the top menu, or <code>""</code> if the stack is empty.<br />
+      <br />
+      <i>Parameters:</i> none.<br />
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>string</td><td>Name of the top menu, or <code>""</code> if the stack is empty.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_SetBackground"></a>
+      <b><code>Infinity_SetBackground(name: string)</code></b><br />
+      <b><code>Infinity_SetBackground(name: nil)</code></b><br />
+      <br />
+      Makes the menu (with panel 0 and state 0) the background menu. The old background menu receives a close event and the new one an open event. With an explicit <code>nil</code>, clears the background menu without any events.<br />
+      <br />
+      <i>Parameters (form 1)</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the menu.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Parameters (form 2)</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>nil</td><td>Must be an explicit <code>nil</code>.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_SetOverlay"></a>
+      <b><code>Infinity_SetOverlay(name: string)</code></b><br />
+      <b><code>Infinity_SetOverlay(name: nil)</code></b><br />
+      <br />
+      Does the same as <code>Infinity_SetBackground</code>, for the overlay menu.<br />
+      <br />
+      <i>Parameters (form 1)</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the menu.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Parameters (form 2)</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>nil</td><td>Must be an explicit <code>nil</code>.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_SetLanguage"></a>
+      <b><code>Infinity_SetLanguage(language: string, subtitles: number)</code></b><br />
+      <br />
+      Writes the language and subtitle options to the INI. It then switches the game language, reloads the dialog files, runs the Lua resource <code>L_<i>language</i></code> and translates all menus again from their original strings. 2.7.3.0 also writes the font-zoom option.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>language</code></td><td>string</td><td>Language to switch to.</td></tr>
+          <tr><td><code>subtitles</code></td><td>number</td><td>Subtitle option to write to the INI.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="fileHeader"><a name="menulua_Group_Menu_geometry">Menu geometry</a></div>
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_GetMenuArea"></a>
+      <b><code>Infinity_GetMenuArea(name: string) &rarr; number, number, number, number</code></b><br />
+      <br />
+      The menu's <code>offset</code> (<i>x, y</i>) and <code>size</code> (<i>w, h</i>), for the menu with panel 0 and state 0.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the menu.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>number</td><td><i>x</i>: the menu's <code>offset</code> x.</td></tr>
+          <tr><td>number</td><td><i>y</i>: the menu's <code>offset</code> y.</td></tr>
+          <tr><td>number</td><td><i>w</i>: the menu's <code>size</code> width.</td></tr>
+          <tr><td>number</td><td><i>h</i>: the menu's <code>size</code> height.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_GetOffset"></a>
+      <b><code>Infinity_GetOffset(name: string) &rarr; number, number</code></b><br />
+      <br />
+      The menu's <code>offset</code> (panel 0, state 0).<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the menu.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>number</td><td><i>x</i></td></tr>
+          <tr><td>number</td><td><i>y</i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_SetOffset"></a>
+      <b><code>Infinity_SetOffset(name: string, x: number or nil, y: number or nil)</code></b><br />
+      <br />
+      Sets the menu's <code>offset</code>. A <code>nil</code> argument leaves that coordinate unchanged.<br />
+      <br />
+      <i>Parameters</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>Name of the menu.</td></tr>
+          <tr><td><code>x</code></td><td>number or nil</td><td>New x coordinate; <code>nil</code> leaves it unchanged.</td></tr>
+          <tr><td><code>y</code></td><td>number or nil</td><td>New y coordinate; <code>nil</code> leaves it unchanged.</td></tr>
+        </tbody>
+      </table>
+      <br />
+      <i>Returns:</i> nothing.<br />
+    </div>
+    <br />
+
+    <div class="indent1">
+      <a name="menulua_fn_Infinity_GetMousePosition"></a>
+      <b><code>Infinity_GetMousePosition() &rarr; number, number</code></b><br />
+      <br />
+      Mouse position converted to user-interface coordinates for the top menu. &dagger;<br />
+      <br />
+      <i>Parameters:</i> none.<br />
+      <br />
+      <i>Returns</i>
+      <table border="1" width="98%">
+        <colgroup>
+          <col width="18%" />
+          <col width="*" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lua type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>number</td><td><i>x</i></td></tr>
+          <tr><td>number</td><td><i>y</i></td></tr>
         </tbody>
       </table>
     </div>

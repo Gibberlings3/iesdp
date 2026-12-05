@@ -10,7 +10,7 @@ title: "Engine Lua globals: objects and constants"
 
     <div class="fileHeader">General Description</div>
     <div class="indent1">
-      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Objects and constants that the engine creates at start-up. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. What each object or constant is used for was not traced; the tables list only what the start-up chunk and the class names show.
+      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Objects and constants that the engine creates at start-up. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. The start-up chunk is stored as 941 contiguous bytes that are identical in all six builds and equal to the listing above. The <i>Meaning</i> column gives the expression that the chunk assigns; what each object is used for was not traced.
     </div>
     <br />
 
@@ -64,32 +64,32 @@ gameOptions = game:GetOptions()
         </thead>
         <tbody>
           <tr><td><code>e</code></td><td><a href="#luag_class_CBaldurChitin">CBaldurChitin</a></td><td>The engine application object (same value as the bound global variable g_pBaldurChitin).</td></tr>
-          <tr><td><code>startEngine</code></td><td><a href="#luag_class_CScreenStart">CScreenStart</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>createCharScreen</code></td><td><a href="#luag_class_CScreenCreateChar">CScreenCreateChar</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>characterScreen</code></td><td><a href="#luag_class_CScreenCharacter">CScreenCharacter</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>connectionScreen</code></td><td><a href="#luag_class_CScreenConnection">CScreenConnection</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>mageScreen</code></td><td><a href="#luag_class_CScreenWizSpell">CScreenWizSpell</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>priestScreen</code></td><td><a href="#luag_class_CScreenPriestSpell">CScreenPriestSpell</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>worldScreen</code></td><td><a href="#luag_class_CScreenWorld">CScreenWorld</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>mapScreen</code></td><td><a href="#luag_class_CScreenMap">CScreenMap</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>worldMapScreen</code></td><td><a href="#luag_class_CScreenWorldMap">CScreenWorldMap</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>journalScreen</code></td><td><a href="#luag_class_CScreenJournal">CScreenJournal</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>inventoryScreen</code></td><td><a href="#luag_class_CScreenInventory">CScreenInventory</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>optionsScreen</code></td><td><a href="#luag_class_CScreenOptions">CScreenOptions</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>multiplayerScreen</code></td><td><a href="#luag_class_CScreenMultiPlayer">CScreenMultiPlayer</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>chapterScreen</code></td><td><a href="#luag_class_CScreenChapter">CScreenChapter</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>loadScreen</code></td><td><a href="#luag_class_CScreenLoad">CScreenLoad</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>saveScreen</code></td><td><a href="#luag_class_CScreenSave">CScreenSave</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>storeScreen</code></td><td><a href="#luag_class_CScreenStore">CScreenStore</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>moviesScreen</code></td><td><a href="#luag_class_CScreenMovies">CScreenMovies</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>createPartyScreen</code></td><td><a href="#luag_class_CScreenCreateParty">CScreenCreateParty</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>dlcScreen</code></td><td><a href="#luag_class_CScreenDLC">CScreenDLC</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>projector</code></td><td><a href="#luag_class_CBaldurProjector">CBaldurProjector</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>mixer</code></td><td><a href="#luag_class_CSoundMixer">CSoundMixer</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>game</code></td><td><a href="#luag_class_CInfGame">CInfGame</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>buttonArray</code></td><td><a href="#luag_class_CInfButtonArray">CInfButtonArray</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>timer</code></td><td><a href="#luag_class_CTimerWorld">CTimerWorld</a></td><td>Global created by the start-up chunk shown above.</td></tr>
-          <tr><td><code>gameOptions</code></td><td><a href="#luag_class_CGameOptions">CGameOptions</a></td><td>Global created by the start-up chunk shown above.</td></tr>
+          <tr><td><code>startEngine</code></td><td><a href="#luag_class_CScreenStart">CScreenStart</a></td><td>Return value of <code>e:GetEngineStart()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>createCharScreen</code></td><td><a href="#luag_class_CScreenCreateChar">CScreenCreateChar</a></td><td>Return value of <code>e:GetEngineCreateChar()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>characterScreen</code></td><td><a href="#luag_class_CScreenCharacter">CScreenCharacter</a></td><td>Return value of <code>e:GetEngineCharacter()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>connectionScreen</code></td><td><a href="#luag_class_CScreenConnection">CScreenConnection</a></td><td>Return value of <code>e:GetEngineConnection()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>mageScreen</code></td><td><a href="#luag_class_CScreenWizSpell">CScreenWizSpell</a></td><td>Return value of <code>e:GetEngineWizSpell()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>priestScreen</code></td><td><a href="#luag_class_CScreenPriestSpell">CScreenPriestSpell</a></td><td>Return value of <code>e:GetEnginePriestSpell()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>worldScreen</code></td><td><a href="#luag_class_CScreenWorld">CScreenWorld</a></td><td>Return value of <code>e:GetEngineWorld()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>mapScreen</code></td><td><a href="#luag_class_CScreenMap">CScreenMap</a></td><td>Return value of <code>e:GetEngineMap()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>worldMapScreen</code></td><td><a href="#luag_class_CScreenWorldMap">CScreenWorldMap</a></td><td>Return value of <code>e:GetEngineWorldMap()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>journalScreen</code></td><td><a href="#luag_class_CScreenJournal">CScreenJournal</a></td><td>Return value of <code>e:GetEngineJournal()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>inventoryScreen</code></td><td><a href="#luag_class_CScreenInventory">CScreenInventory</a></td><td>Return value of <code>e:GetEngineInventory()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>optionsScreen</code></td><td><a href="#luag_class_CScreenOptions">CScreenOptions</a></td><td>Return value of <code>e:GetEngineOptions()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>multiplayerScreen</code></td><td><a href="#luag_class_CScreenMultiPlayer">CScreenMultiPlayer</a></td><td>Return value of <code>e:GetEngineMultiPlayer()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>chapterScreen</code></td><td><a href="#luag_class_CScreenChapter">CScreenChapter</a></td><td>Return value of <code>e:GetEngineChapter()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>loadScreen</code></td><td><a href="#luag_class_CScreenLoad">CScreenLoad</a></td><td>Return value of <code>e:GetEngineLoad()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>saveScreen</code></td><td><a href="#luag_class_CScreenSave">CScreenSave</a></td><td>Return value of <code>e:GetEngineSave()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>storeScreen</code></td><td><a href="#luag_class_CScreenStore">CScreenStore</a></td><td>Return value of <code>e:GetEngineStore()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>moviesScreen</code></td><td><a href="#luag_class_CScreenMovies">CScreenMovies</a></td><td>Return value of <code>e:GetEngineMovies()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>createPartyScreen</code></td><td><a href="#luag_class_CScreenCreateParty">CScreenCreateParty</a></td><td>Return value of <code>e:GetEngineCreateParty()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>dlcScreen</code></td><td><a href="#luag_class_CScreenDLC">CScreenDLC</a></td><td>Return value of <code>e:GetEngineDLC()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>projector</code></td><td><a href="#luag_class_CBaldurProjector">CBaldurProjector</a></td><td>Return value of <code>e:GetEngineProjector()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>mixer</code></td><td><a href="#luag_class_CSoundMixer">CSoundMixer</a></td><td>Return value of <code>e:GetSoundMixer()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>game</code></td><td><a href="#luag_class_CInfGame">CInfGame</a></td><td>Return value of <code>e:GetObjectGame()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>buttonArray</code></td><td><a href="#luag_class_CInfButtonArray">CInfButtonArray</a></td><td>Return value of <code>game:GetButtonArray()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>timer</code></td><td><a href="#luag_class_CTimerWorld">CTimerWorld</a></td><td>Return value of <code>game:GetWorldTimer()</code> in the start-up chunk.</td></tr>
+          <tr><td><code>gameOptions</code></td><td><a href="#luag_class_CGameOptions">CGameOptions</a></td><td>Return value of <code>game:GetOptions()</code> in the start-up chunk.</td></tr>
           <tr><td><code>C</code></td><td><a href="#luag_class_CLUAConsole">CLUAConsole</a></td><td>Lua console object, created by the engine with CLUAConsole:new() when the console is initialised.</td></tr>
         </tbody>
       </table>
@@ -172,11 +172,11 @@ gameOptions = game:GetOptions()
           <tr><td><code>CTimerWorld.TIME_DUSK</code></td><td>94500</td><td>Start of dusk: 94500 ticks into the day = 21:00.</td></tr>
           <tr><td><code>CTimerWorld.TIME_NIGHT</code></td><td>99000</td><td>Start of night: 99000 ticks into the day = 22:00.</td></tr>
           <tr><td><code>CTimerWorld.TIMESCALE_HOUR_PER_DAY</code></td><td>24</td><td>Hours in a game day.</td></tr>
-          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_LOWEST</code></td><td>1</td><td>Constant defined by the engine's Lua bindings; the value is 1.</td></tr>
-          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_LOW</code></td><td>2</td><td>Constant defined by the engine's Lua bindings; the value is 2.</td></tr>
-          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_MEDIUM</code></td><td>3</td><td>Constant defined by the engine's Lua bindings; the value is 3.</td></tr>
-          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_HIGH</code></td><td>4</td><td>Constant defined by the engine's Lua bindings; the value is 4.</td></tr>
-          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_HIGHEST</code></td><td>6</td><td>Constant defined by the engine's Lua bindings; the value is 6. No constant has the value 5.</td></tr>
+          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_LOWEST</code></td><td>1</td><td>Constant registered by <code>luaopen_BaldurLUA</code> with the value 1; the same in all six builds.</td></tr>
+          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_LOW</code></td><td>2</td><td>Constant registered by <code>luaopen_BaldurLUA</code> with the value 2; the same in all six builds.</td></tr>
+          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_MEDIUM</code></td><td>3</td><td>Constant registered by <code>luaopen_BaldurLUA</code> with the value 3; the same in all six builds.</td></tr>
+          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_HIGH</code></td><td>4</td><td>Constant registered by <code>luaopen_BaldurLUA</code> with the value 4; the same in all six builds.</td></tr>
+          <tr><td><code>CGAMEOPTIONS_GUIFEEDBACK_HIGHEST</code></td><td>6</td><td>Constant registered by <code>luaopen_BaldurLUA</code> with the value 6; the same in all six builds. None of the five <code>CGAMEOPTIONS_GUIFEEDBACK_*</code> constants has the value 5.</td></tr>
         </tbody>
       </table>
     </div>

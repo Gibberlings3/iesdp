@@ -10,7 +10,7 @@ title: "Engine Lua globals: game screen tables"
 
     <div class="fileHeader">General Description</div>
     <div class="indent1">
-      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Tables used by the store, loot, map, dialogue, save/load and other game screens. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. The function that sets each table is named under its description. Where the text says that every listed field was found as a <code>lua_setfield</code> key, the keys were compared with the <code>lua_setfield</code> calls of the setting functions in all six builds; for the other tables the field lists were not compared with the engine, and what the screens do with the tables was not traced.
+      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Tables used by the store, loot, map, dialogue, save/load and other game screens. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. The function that sets each table is named under its description. Where the text says that every listed field is a <code>lua_setfield</code> key, the keys were compared with the <code>lua_setfield</code> calls of the functions that access the table (and of the functions those call directly) in each of the six builds. For the other tables the field lists were not fully compared: some keys are set by functions further down the call chain, and the lists are as in the earlier versions of this page. What the screens do with the tables was not traced.
     </div>
     <br />
 
@@ -152,7 +152,7 @@ loot
         tint: string
         usages: number
 </pre>
-      <a name="luag_t_gameSaves"><b>gameSaves</b></a> &ndash; Table; the fields are listed below.<br />
+      <a name="luag_t_gameSaves"><b>gameSaves</b></a> &ndash; Table; the fields are listed below. Every field listed is a <code>lua_setfield</code> key in the functions that access the global or in the functions they call directly, in each of the six builds.<br />
       Assigned by: <code>CScreenLoad::RefreshGameSlots</code>, <code>CScreenSave::RefreshGameSlots</code>.<br />
 <pre>
 gameSaves
@@ -184,7 +184,7 @@ gameSaves
       time: string
   isImporting: number
 </pre>
-      <a name="luag_t_mapnoteSettings"><b>mapnoteSettings</b></a> &ndash; Array of tables; the fields of an element are listed below. Every field listed was found as a <code>lua_setfield</code> key in the functions that set the global.<br />
+      <a name="luag_t_mapnoteSettings"><b>mapnoteSettings</b></a> &ndash; Array of tables; the fields of an element are listed below. Every field listed is a <code>lua_setfield</code> key in the functions that access the global or in the functions they call directly, in each of the six builds.<br />
       Filled by: <code>CGameAreaNotes::PushNoteToLua</code>.<br />
 <pre>
 mapnoteSettings
@@ -214,7 +214,7 @@ worldPlayerDialogChoices
     marker: number
     text: string
 </pre>
-      <a name="luag_t_sidebarVisible"><b>sidebarVisible</b></a> &ndash; Table; the fields are listed below. Every field listed was found as a <code>lua_setfield</code> key in the functions that set the global.<br />
+      <a name="luag_t_sidebarVisible"><b>sidebarVisible</b></a> &ndash; Table; the fields are listed below. Every field listed is a <code>lua_setfield</code> key in the functions that access the global or in the functions they call directly, in each of the six builds.<br />
       Filled by: <code>CInfGame::Unmarshal</code>.<br />
 <pre>
 sidebarVisible
@@ -240,7 +240,7 @@ actionBarTooltip
 combatLog
   [n]: string
 </pre>
-      <a name="luag_t_list_GUIMOVIE_0_0"><b>list_GUIMOVIE_0_0</b></a> &ndash; Array of tables; the fields of an element are listed below. Every field listed was found as a <code>lua_setfield</code> key in the functions that set the global.<br />
+      <a name="luag_t_list_GUIMOVIE_0_0"><b>list_GUIMOVIE_0_0</b></a> &ndash; Array of tables; the fields of an element are listed below. Every field listed is a <code>lua_setfield</code> key in the functions that access the global or in the functions they call directly, in each of the six builds.<br />
       Assigned by: <code>CScreenMovies::EngineActivated</code>.<br />
 <pre>
 list_GUIMOVIE_0_0

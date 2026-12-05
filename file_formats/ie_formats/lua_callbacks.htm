@@ -10,7 +10,7 @@ title: "Engine Lua globals: functions the engine expects"
 
     <div class="fileHeader">General Description</div>
     <div class="indent1">
-      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Lua functions and variables that the engine calls or reads but does not define.
+      This page belongs to the <a href="lua_globals.htm">Engine Lua globals</a> reference. Lua functions and variables that the engine calls or reads but does not define. The information comes from patches 2.6.6.0 and 2.7.3.0 of BGEE, BG2EE and IWDEE. Descriptions marked &dagger; are inferred from the names of the engine functions that write or read the value; the code that uses them was not traced in detail.
     </div>
     <br />
 
@@ -18,7 +18,7 @@ title: "Engine Lua globals: functions the engine expects"
     <div class="indent1">
       The engine calls these global Lua functions but does not define them; the game's own Lua code (UI.MENU and the Lua resources it loads) has to. Arguments are listed in order with the Lua type the engine pushes; where several argument lists are shown, different call sites pass different types.<br />
       <br />
-      <b>Verification.</b> The <i>Arguments</i> and <i>Called by</i> columns were checked by scanning the whole code section of all six builds (BGEE, BG2EE and IWDEE, patches 2.6.6.0 and 2.7.3.0) for call sites that fetch the global with <code>lua_getglobal</code>, push arguments with the <code>lua_push*</code> functions and call it with <code>lua_pcallk</code>. For 37 of the 45 entries the pushed types and the calling engine functions are the same in every build that has the entry (<code>t</code> only exists in 2.6.6.0 and <code>getUiString</code> only in 2.7.3.0). The eight entries listed as <i>run as a Lua statement</i> are not called this way and were not checked by the scan. The descriptions marked &dagger; are still inferred from names.<br />
+      <b>Verification.</b> All six builds (BGEE, BG2EE and IWDEE, patches 2.6.6.0 and 2.7.3.0) were scanned for the call sites of these functions. For the functions called with arguments, the scan looks for <code>lua_getglobal</code> of the name, followed by <code>lua_push*</code> calls and <code>lua_pcallk</code>; for the entries listed as <i>run as a Lua statement</i>, it looks for the string literal <code><i>name</i>()</code> (or, for <code>removeStringTokenLua</code>, the literal that starts with <code>removeStringTokenLua(</code>). In every build that has the entry, the pushed argument types and the engine functions that make the call match the <i>Arguments</i> and <i>Called by</i> columns (<code>t</code> only exists in 2.6.6.0 and <code>getUiString</code> only in 2.7.3.0). The descriptions marked &dagger; are still inferred from names.<br />
       <br />
       <table border="1" width="98%">
         <colgroup>
